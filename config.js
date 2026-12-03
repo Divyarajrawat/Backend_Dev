@@ -8,17 +8,13 @@
 window.PROJECT_CONFIG = {
   projectTitle: "Backend Development – UPES 2026",
   courseName: "Backend Development",
-  courseCode: "[Course Code, e.g., CSFS3008P]",
   university: "UPES",
   academicYear: "2026",
-  program: "[Program, e.g., B.Tech CSE (Full Stack)]",
-  semester: "[Semester, e.g., Semester V]",
-  instructor: "[Faculty / Instructor Name]",
+  program: "BTech CSE Core",
+  instructor: "Dr. Prateek Raj Gautam",
   student: {
-    name: "[Your Full Name]",
-    sapId: "[Your SAP ID]",
-    rollNumber: "[Your Roll Number]",
-    batch: "[Your Batch]"
+    name: "Divyaraj Rawat",
+    sapId: "590015172"
   },
   github: {
     username: "Divyarajrawat",

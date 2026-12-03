@@ -4,24 +4,20 @@ All personal details, course metadata, and GitHub links are stored in one centra
 
 - [`config.js`](../config.js)
 
-## Fields to Update
-Open `config.js` and edit `window.PROJECT_CONFIG`:
+## Current Fields (`window.PROJECT_CONFIG`)
+Open `config.js` to view or edit your details:
 
 ```js
 window.PROJECT_CONFIG = {
   projectTitle: "Backend Development – UPES 2026",
   courseName: "Backend Development",
-  courseCode: "CSFS3008P",
   university: "UPES",
   academicYear: "2026",
-  program: "B.Tech CSE (Full Stack)",
-  semester: "Semester V",
-  instructor: "Dr. Faculty Name",
+  program: "BTech CSE Core",
+  instructor: "Dr. Prateek Raj Gautam",
   student: {
-    name: "Your Full Name",
-    sapId: "5900XXXXX",
-    rollNumber: "RXXXXXXXX",
-    batch: "Batch X"
+    name: "Divyaraj Rawat",
+    sapId: "590015172"
   },
   github: {
     username: "Divyarajrawat",
@@ -33,3 +29,8 @@ window.PROJECT_CONFIG = {
 ```
 
 Saving `config.js` automatically updates the header, hero profile card, and footer across `index.html`.
+To refresh the downloadable PDF report after editing `config.js`, run:
+
+```bash
+python reports/build_report.py
+```
