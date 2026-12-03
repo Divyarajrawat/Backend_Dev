@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "PBL FastAPI (uvicorn)",
+      "name": "PBL: FastAPI Student API (:8000)",
       "type": "debugpy",
       "request": "launch",
       "module": "uvicorn",
@@ -10,10 +10,112 @@
       "cwd": "${workspaceFolder}/PBL"
     },
     {
-      "name": "Backend Gateway (Node.js)",
+      "name": "Assignment 1: Persistent Notes API (:8010)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["backend_app:app", "--reload", "--port", "8010"],
+      "cwd": "${workspaceFolder}/ASSIGNMENTS/Assignment1-Persistent-Notes"
+    },
+    {
+      "name": "Lab 15: Django To-Do Server (:8001)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/LAB/Exp15-Django-Todo/manage.py",
+      "args": ["runserver", "8001"],
+      "cwd": "${workspaceFolder}/LAB/Exp15-Django-Todo"
+    },
+    {
+      "name": "Theory Unit 02: SQL 3NF & Index Demo",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/Theory/Unit02-SQL-3NF-Indexing/demo_sqlite.py"
+    },
+    {
+      "name": "Theory Unit 04: TTL Cache Demo (Python)",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/Theory/Unit04-ThirdParty-API-TTL-Caching/cache_demo.py"
+    },
+    {
+      "name": "Theory Unit 05: Health Monitoring FastAPI (:8005)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "uvicorn",
+      "args": ["health_app:app", "--reload", "--port", "8005"],
+      "cwd": "${workspaceFolder}/Theory/Unit05-Docker-CICD-Health"
+    },
+    {
+      "name": "Theory Unit 06: Microservices Discovery & Events",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/Theory/Unit06-Microservices-Discovery-Events/services_demo.py"
+    },
+    {
+      "name": "Theory Unit 07: Serverless Profiler",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/Theory/Unit07-Serverless-FaaS-Profiling/profiler.py"
+    },
+    {
+      "name": "Assignment 2: JSONB Benchmark",
+      "type": "debugpy",
+      "request": "launch",
+      "program": "${workspaceFolder}/ASSIGNMENTS/Assignment2-Postgres-MongoDB-JSONB/benchmark_comparison.py"
+    },
+    {
+      "name": "Backend Gateway: Node.js (:3000)",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/backend/server.js"
+    },
+    {
+      "name": "Lab 09-11: AJAX & Node API (:3009)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/LAB/Exp09_11-AJAX-XML-JSON-jQuery-NodeAPI/server.js"
+    },
+    {
+      "name": "Lab 12: Express + EJS (:3012)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/LAB/Exp12-NodeJS-Express-EJS/server.js"
+    },
+    {
+      "name": "Lab 13A: MongoDB Auth (:3013)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/LAB/Exp13A-MongoDB-Auth/server.js"
+    },
+    {
+      "name": "Lab 15+: Socket.IO Chat (:3015)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/LAB/Exp15Plus-SocketIO-Chat/server.js"
+    },
+    {
+      "name": "Lab CMS: Content Management System (:3016)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/LAB/CMS-Content-Management-System/server.js"
+    },
+    {
+      "name": "Theory Unit 01: HTTP, Cookies & Sessions (:4001)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/Theory/Unit01-HTTP-Cookies-Sessions-REST/server.js"
+    },
+    {
+      "name": "Theory Unit 03: API Versioning & RBAC (:4003)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/Theory/Unit03-API-Versioning-RBAC/server.js"
+    },
+    {
+      "name": "Theory Unit 04: TTL Cache Server (:4004)",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/Theory/Unit04-ThirdParty-API-TTL-Caching/server.js"
     }
   ]
 }
