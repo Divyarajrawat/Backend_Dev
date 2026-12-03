@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>Students Directory | EJS</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:1.5rem;">
+  <%- include("partials/header") %>
+  <h1>Students Directory</h1>
+  <form method="GET" action="/students" style="margin-bottom:1rem;">
+    <input name="q" value="<%= query %>" placeholder="Filter by name..." />
+    <button type="submit">Search</button>
+  </form>
+  <ul>
+    <% students.forEach(s => { %>
+      <li><strong><%= s.name %></strong> &mdash; <%= s.branch %> (Sem <%= s.semester %>) [<a href="/students/<%= s.id %>">JSON</a>]</li>
+    <% }) %>
+  </ul>
+</body>
+</html>

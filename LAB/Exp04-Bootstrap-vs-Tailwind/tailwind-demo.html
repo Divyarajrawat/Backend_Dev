@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tailwind CSS Demo | Exp 04</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+  <nav class="bg-indigo-600 text-white shadow">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <span class="font-bold text-lg">UPES Portal &middot; Tailwind CSS</span>
+      <span class="text-xs font-semibold bg-white text-indigo-700 px-2.5 py-1 rounded-full">Utility-First</span>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
+    <section class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+      <h1 class="text-2xl font-bold mb-2">Backend Development Modules</h1>
+      <p class="text-slate-600 text-sm mb-4">Built with Tailwind utility classes: <code class="bg-slate-100 px-1.5 py-0.5 rounded">grid grid-cols-1 md:grid-cols-3 gap-4</code>.</p>
+      <div class="flex gap-2">
+        <a href="#enroll" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold px-3.5 py-1.5 rounded-lg">Primary Action</a>
+        <a href="index.html" class="border border-slate-300 text-slate-700 text-sm font-semibold px-3.5 py-1.5 rounded-lg">Back to Comparison</a>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <span class="inline-block text-xs font-semibold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded mb-2">Module 01</span>
+        <h2 class="font-bold text-lg mb-1">Express.js APIs</h2>
+        <p class="text-slate-600 text-sm">Routing, middleware chains, and JSON serialization.</p>
+      </article>
+      <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <span class="inline-block text-xs font-semibold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded mb-2">Module 02</span>
+        <h2 class="font-bold text-lg mb-1">PostgreSQL &amp; MongoDB</h2>
+        <p class="text-slate-600 text-sm">3NF relational schemas alongside document collections.</p>
+      </article>
+      <article class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <span class="inline-block text-xs font-semibold bg-sky-100 text-sky-700 px-2 py-0.5 rounded mb-2">Module 03</span>
+        <h2 class="font-bold text-lg mb-1">FastAPI &amp; Docker</h2>
+        <p class="text-slate-600 text-sm">Containerized Python microservices with OpenAPI docs.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

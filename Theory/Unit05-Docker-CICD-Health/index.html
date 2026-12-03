@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 05: Docker, CI/CD & Health Monitoring | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">THEORY UNIT 05</span>
+      <h1>Docker, CI/CD Pipeline &amp; Health Monitoring</h1>
+      <p>Containerized FastAPI probes (<code>/health</code>, <code>/ready</code>, <code>/metrics</code>), Docker <code>HEALTHCHECK</code> directives, and automated GitHub Actions verification.</p>
+      <div class="sp-tags"><span>Docker</span><span>GitHub Actions</span><span>FastAPI</span><span>Health Probes</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive Health Probe &amp; CI Pipeline Simulator</h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <button class="sp-btn sp-btn-primary" type="button" data-probe="health">GET /health (Liveness)</button>
+        <button class="sp-btn" type="button" data-probe="ready">GET /ready (Readiness)</button>
+        <button class="sp-btn" type="button" data-probe="metrics">GET /metrics</button>
+        <button class="sp-btn" type="button" data-probe="ci">Simulate CI/CD Run</button>
+      </div>
+      <div id="u5-out" class="sp-output">Trigger a health probe or CI/CD stage above.</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. How to Build &amp; Run Container</h2>
+      <pre class="sp-pre">cd Theory/Unit05-Docker-CICD-Health
+docker compose up --build -d
+curl http://localhost:8005/health</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    let count = 0;
+    const out = document.getElementById("u5-out");
+    document.querySelectorAll("[data-probe]").forEach((b) => {
+      b.addEventListener("click", () => {
+        count++;
+        const p = b.dataset.probe;
+        if (p === "health") out.textContent = JSON.stringify({ status: "healthy", uptime_seconds: 142.8 }, null, 2);
+        if (p === "ready") out.textContent = JSON.stringify({ ready: true, dependencies: { storage: "ok" } }, null, 2);
+        if (p === "metrics") out.textContent = JSON.stringify({ total_requests: count, uptime_seconds: 142.8 }, null, 2);
+        if (p === "ci") out.textContent = "[Stage 1] Checkout -> [Stage 2] Install Python & deps -> [Stage 3] Run pytest -> [Stage 4] docker buildx build PASS";
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 15+: Real-time Chat using Socket.IO | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+  <style>
+    .chat-box {
+      height: 260px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .msg { padding: 0.45rem 0.7rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border); }
+    .msg-sys { font-size: 0.8rem; color: var(--muted); font-style: italic; }
+  </style>
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <span id="conn-badge" class="sp-badge" style="margin:0;">Mode: Local Broadcast Simulator</span>
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 15+</span>
+      <h1>Real-Time Multi-Room Chat using Socket.IO</h1>
+      <p>Bi-directional event-driven WebSocket communication with room joining (<code>socket.join</code>), typing indicators, and live broadcast messaging.</p>
+      <div class="sp-tags"><span>Socket.IO</span><span>WebSockets</span><span>Node.js</span><span>Express.js</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Live Chat Console (Auto-connects to <code>localhost:3015</code> or runs local room simulator)</h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <input id="chat-user" class="sp-input" style="max-width:180px;" value="Student_A" placeholder="Username" />
+        <select id="chat-room" class="sp-select" style="max-width:170px;">
+          <option value="general">#general</option>
+          <option value="backend-lab">#backend-lab</option>
+          <option value="pbl-team">#pbl-team</option>
+        </select>
+        <button id="join-btn" class="sp-btn sp-btn-primary" type="button">Join Room</button>
+      </div>
+      <div id="chat-box" class="chat-box"></div>
+      <div id="typing-hint" style="min-height:20px; font-size:0.8rem; color:var(--muted); margin:0.35rem 0;"></div>
+      <form id="chat-form" style="display:flex; gap:0.5rem;">
+        <input id="chat-input" class="sp-input" placeholder="Type a real-time message..." required />
+        <button class="sp-btn sp-btn-primary" type="submit">Send</button>
+      </form>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. How to Run Live Socket.IO Server</h2>
+      <pre class="sp-pre">cd LAB/Exp15Plus-SocketIO-Chat
+npm install
+npm start
+# Open http://localhost:3015 in two browser tabs to chat in real time!</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const box = document.getElementById("chat-box");
+    const badge = document.getElementById("conn-badge");
+    const userEl = document.getElementById("chat-user");
+    const roomEl = document.getElementById("chat-room");
+    const inputEl = document.getElementById("chat-input");
+    let socket = null;
+    const channel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("upes_socketio_sim") : null;
+
+    function addMsg(html, isSys) {
+      const d = document.createElement("div");
+      d.className = isSys ? "msg-sys" : "msg";
+      d.innerHTML = html;
+      box.appendChild(d);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function initSim() {
+      addMsg(`Joined #${roomEl.value} as ${userEl.value} (tip: open two tabs to test cross-tab BroadcastChannel or run Node server on :3015).`, true);
+      if (channel) {
+        channel.onmessage = (ev) => {
+          if (ev.data.room === roomEl.value) {
+            addMsg(`<strong>${ev.data.username}</strong> <small style="color:var(--muted);">[${ev.data.time}]</small>: ${ev.data.text}`);
+          }
+        };
+      }
+    }
+
+    function tryConnectSocketIO() {
+      if (typeof io !== "undefined") {
+        socket = io();
+        socket.on("connect", () => {
+          badge.textContent = "Mode: Live Socket.IO Connected";
+          socket.emit("join_room", { username: userEl.value, room: roomEl.value });
+        });
+        socket.on("system_message", (m) => addMsg(`${m.text} (${m.time})`, true));
+        socket.on("chat_message", (m) => addMsg(`<strong>${m.username}</strong> <small>[${m.time}]</small>: ${m.text}`));
+        socket.on("typing", (t) => {
+          document.getElementById("typing-hint").textContent = t.isTyping ? `${t.username} is typing...` : "";
+        });
+      } else {
+        initSim();
+      }
+    }
+
+    // Load /socket.io/socket.io.js dynamically when served by Express+Socket.IO
+    const s = document.createElement("script");
+    s.src = "/socket.io/socket.io.js";
+    s.onload = tryConnectSocketIO;
+    s.onerror = initSim;
+    document.body.appendChild(s);
+
+    document.getElementById("join-btn").addEventListener("click", () => {
+      if (socket && socket.connected) {
+        socket.emit("join_room", { username: userEl.value.trim(), room: roomEl.value });
+      } else {
+        addMsg(`Switched room to #${roomEl.value} as ${userEl.value.trim()}`, true);
+      }
+    });
+
+    document.getElementById("chat-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = inputEl.value.trim();
+      if (!text) return;
+      if (socket && socket.connected) {
+        socket.emit("chat_message", { text });
+        socket.emit("typing", false);
+      } else {
+        const msg = { username: userEl.value.trim(), room: roomEl.value, text, time: new Date().toLocaleTimeString() };
+        addMsg(`<strong>${msg.username}</strong> <small style="color:var(--muted);">[${msg.time}]</small>: ${msg.text}`);
+        if (channel) channel.postMessage(msg);
+      }
+      inputEl.value = "";
+    });
+  </script>
+</body>
+</html>

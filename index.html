@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Backend Development – UPES 2026 | Academic Portfolio</title>
+  <meta name="description" content="Complete Backend Development academic project portal for UPES 2026: 13 Lab Experiments, 7 Theory Units, 2 Assignments, and FastAPI PBL Project." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%230ea5e9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' rx='9' fill='url(%23g)'/%3E%3Ctext x='18' y='24' font-family='system-ui,sans-serif' font-size='15' font-weight='800' fill='white' text-anchor='middle'%3EBD%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Top Sticky Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Backend Development Home">
+        <span class="brand-badge">BD</span>
+        <span class="brand-text">
+          <strong data-cfg="projectTitle">Backend Development – UPES 2026</strong>
+          <small><span data-cfg="student.name">[Your Full Name]</span> &middot; <span data-cfg="student.sapId">[Your SAP ID]</span></small>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Primary Navigation">
+        <a href="#course-info">Course</a>
+        <a href="#labs">Labs (13)</a>
+        <a href="#theory">Theory (7)</a>
+        <a href="#assignments">Assignments (2)</a>
+        <a href="#pbl">PBL</a>
+        <a href="#guides">Guides</a>
+        <a href="#tech-stack">Tech Stack</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a class="btn btn-outline btn-sm" id="nav-github-link" href="https://github.com/Divyarajrawat/Backend_Dev" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Statistics Dashboard -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="eyebrow">
+              <span class="pulse-dot"></span>
+              <span>Academic Portfolio &middot; <span data-cfg="university">UPES</span> <span data-cfg="academicYear">2026</span></span>
+            </div>
+            <h1 data-cfg="projectTitle">Backend Development – UPES 2026</h1>
+            <p class="hero-subtitle">
+              A complete, self-contained engineering archive spanning frontend foundations, Node.js &amp; Express APIs, relational &amp; NoSQL databases, Django, Socket.IO real-time messaging, FastAPI microservices, Docker, and GitHub Actions CI/CD.
+            </p>
+            <div class="hero-cta">
+              <a href="#labs" class="btn btn-primary">Explore 13 Labs</a>
+              <a href="#pbl" class="btn btn-secondary">Inspect PBL API</a>
+              <button type="button" class="btn btn-ghost" id="open-root-readme">Read Project README</button>
+            </div>
+          </div>
+
+          <div class="student-card" id="course-info">
+            <div class="student-card-header">
+              <span class="chip chip-indigo">Course &amp; Student Profile</span>
+              <button type="button" class="text-link" id="open-config-doc" title="How to update placeholders">Edit config.js &rarr;</button>
+            </div>
+            <dl class="profile-grid">
+              <div><dt>Student Name</dt><dd data-cfg="student.name">[Your Full Name]</dd></div>
+              <div><dt>SAP ID</dt><dd data-cfg="student.sapId">[Your SAP ID]</dd></div>
+              <div><dt>Roll Number</dt><dd data-cfg="student.rollNumber">[Your Roll Number]</dd></div>
+              <div><dt>Batch</dt><dd data-cfg="student.batch">[Your Batch]</dd></div>
+              <div><dt>Course Code</dt><dd data-cfg="courseCode">[Course Code]</dd></div>
+              <div><dt>Program</dt><dd data-cfg="program">[Program]</dd></div>
+              <div><dt>Semester</dt><dd data-cfg="semester">[Semester]</dd></div>
+              <div><dt>Instructor</dt><dd data-cfg="instructor">[Instructor Name]</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <!-- Statistics Cards -->
+        <div class="stats-grid" aria-label="Coursework Statistics">
+          <a href="#labs" class="stat-card">
+            <div class="stat-value">13</div>
+            <div class="stat-label">Lab Experiments</div>
+            <div class="stat-meta">HTML5 to CMS &amp; Socket.IO</div>
+          </a>
+          <a href="#theory" class="stat-card">
+            <div class="stat-value">7</div>
+            <div class="stat-label">Theory Units</div>
+            <div class="stat-meta">HTTP, 3NF, RBAC, Cache, FaaS</div>
+          </a>
+          <a href="#assignments" class="stat-card">
+            <div class="stat-value">2</div>
+            <div class="stat-label">Assignments</div>
+            <div class="stat-meta">SQLite Notes &amp; JSONB vs Mongo</div>
+          </a>
+          <a href="#pbl" class="stat-card stat-highlight">
+            <div class="stat-value">1</div>
+            <div class="stat-label">PBL Project</div>
+            <div class="stat-meta">FastAPI + Docker + Pytest + CI</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Toolbar -->
+    <section class="filter-bar-section" aria-label="Search and Filter Coursework">
+      <div class="container">
+        <div class="filter-toolbar">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="search-input" placeholder="Search experiments, theory units, FastAPI, Docker, SQL... (Press /)" aria-label="Search coursework" autocomplete="off" />
+            <button type="button" id="clear-search" class="clear-btn" hidden aria-label="Clear search">&times;</button>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter by section">
+            <button type="button" class="pill active" data-category="all">All (23)</button>
+            <button type="button" class="pill" data-category="lab">Labs (13)</button>
+            <button type="button" class="pill" data-category="theory">Theory (7)</button>
+            <button type="button" class="pill" data-category="assignment">Assignments (2)</button>
+            <button type="button" class="pill" data-category="pbl">PBL (1)</button>
+          </div>
+
+          <select id="tech-filter" class="tech-select" aria-label="Filter by technology">
+            <option value="all">All Technologies</option>
+          </select>
+        </div>
+        <div class="filter-status" id="filter-status" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Laboratory Experiments Section -->
+    <section class="catalog-section" id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Hands-On Practicals</span>
+            <h2>Laboratory Experiments (13)</h2>
+          </div>
+          <p class="section-desc">Interactive frontend pages, Node/Express servers, databases, Django MVC, Socket.IO real-time messaging, and a full CMS.</p>
+        </div>
+        <div class="cards-grid" id="labs-grid"></div>
+      </div>
+    </section>
+
+    <!-- Theory Implementations Section -->
+    <section class="catalog-section alt-bg" id="theory">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Core Architecture &amp; Systems</span>
+            <h2>Theory Implementations (7 Units)</h2>
+          </div>
+          <p class="section-desc">Working code demonstrations and live interactive visualizers for every core backend engineering unit.</p>
+        </div>
+        <div class="cards-grid" id="theory-grid"></div>
+      </div>
+    </section>
+
+    <!-- Assignments Section -->
+    <section class="catalog-section" id="assignments">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Evaluated Coursework</span>
+            <h2>Assignments (2)</h2>
+          </div>
+          <p class="section-desc">Full-stack database persistence with automated testing and empirical PostgreSQL JSONB vs MongoDB benchmarking.</p>
+        </div>
+        <div class="cards-grid cards-grid-2" id="assignments-grid"></div>
+      </div>
+    </section>
+
+    <!-- PBL Project Section -->
+    <section class="catalog-section alt-bg" id="pbl">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Capstone Engineering Project</span>
+            <h2>PBL Project: Student Management REST API</h2>
+          </div>
+          <p class="section-desc">Containerized Python FastAPI microservice with SQLite persistence, automated Pytest verification, request logging, and GitHub Actions CI.</p>
+        </div>
+        <div id="pbl-showcase"></div>
+      </div>
+    </section>
+
+    <!-- Execution Guides Section -->
+    <section class="catalog-section" id="guides">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Local Development &amp; Verification</span>
+            <h2>Execution Guides</h2>
+          </div>
+          <p class="section-desc">Run static webpages, Node.js servers, Python/FastAPI/Django backends, databases, and Docker containers locally in VS Code.</p>
+        </div>
+
+        <div class="guide-tabs" role="tablist" aria-label="Execution Environments">
+          <button type="button" class="guide-tab active" data-guide="static" role="tab" aria-selected="true">Static &amp; VS Code</button>
+          <button type="button" class="guide-tab" data-guide="node" role="tab" aria-selected="false">Node.js &amp; Express</button>
+          <button type="button" class="guide-tab" data-guide="python" role="tab" aria-selected="false">Python, FastAPI &amp; Django</button>
+          <button type="button" class="guide-tab" data-guide="databases" role="tab" aria-selected="false">MongoDB &amp; PostgreSQL</button>
+          <button type="button" class="guide-tab" data-guide="docker" role="tab" aria-selected="false">Docker &amp; Testing</button>
+        </div>
+
+        <div class="guide-panel" id="guide-panel"></div>
+
+        <div class="docs-links-bar">
+          <span>Detailed Manuals in <code>DOCS/</code>:</span>
+          <button type="button" class="doc-pill" data-doc="DOCS/EXECUTION_GUIDE.md">EXECUTION_GUIDE.md</button>
+          <button type="button" class="doc-pill" data-doc="DOCS/DATABASE_SETUP.md">DATABASE_SETUP.md</button>
+          <button type="button" class="doc-pill" data-doc="DOCS/TESTING_GUIDE.md">TESTING_GUIDE.md</button>
+          <button type="button" class="doc-pill" data-doc="DOCS/DEPLOYMENT_GUIDE.md">DEPLOYMENT_GUIDE.md</button>
+          <button type="button" class="doc-pill" data-doc="DOCS/STUDENT_CONFIG.md">STUDENT_CONFIG.md</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technologies Used Section -->
+    <section class="catalog-section alt-bg" id="tech-stack">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Full-Stack Curriculum</span>
+            <h2>Technologies Used (16)</h2>
+          </div>
+          <p class="section-desc">Click any technology below to filter experiments, theory units, and projects built with it.</p>
+        </div>
+        <div class="tech-grid" id="tech-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">
+          <span class="brand-badge">BD</span>
+          <strong data-cfg="projectTitle">Backend Development – UPES 2026</strong>
+        </div>
+        <p class="footer-note">
+          Original academic project repository built for <span data-cfg="university">UPES</span> (<span data-cfg="academicYear">2026</span>). Update personal details anytime inside <code>config.js</code>.
+        </p>
+      </div>
+      <div>
+        <h4>Quick Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#labs">13 Lab Experiments</a></li>
+          <li><a href="#theory">7 Theory Units</a></li>
+          <li><a href="#assignments">2 Assignments</a></li>
+          <li><a href="#pbl">FastAPI PBL Project</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Repository &amp; Deployment</h4>
+        <ul class="footer-links">
+          <li><a id="footer-github-repo" href="https://github.com/Divyarajrawat/Backend_Dev" target="_blank" rel="noopener">GitHub Repository</a></li>
+          <li><a href="backend/README.md" data-readme-trigger="backend/README.md">Unified Backend Gateway</a></li>
+          <li><a href="render.yaml" data-readme-trigger="DOCS/DEPLOYMENT_GUIDE.md">GitHub Pages &amp; Render Setup</a></li>
+          <li><a href="DOCS/STUDENT_CONFIG.md" data-readme-trigger="DOCS/STUDENT_CONFIG.md">Student Config Guide</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Student: <strong data-cfg="student.name">[Your Full Name]</strong> (<span data-cfg="student.sapId">[Your SAP ID]</span>)</span>
+      <span>GitHub: <a id="footer-github-user" href="https://github.com/Divyarajrawat/Backend_Dev" target="_blank" rel="noopener">@Divyarajrawat/Backend_Dev</a></span>
+    </div>
+  </footer>
+
+  <!-- Documentation / README Modal Reader -->
+  <div class="modal-backdrop" id="doc-modal" hidden role="dialog" aria-modal="true" aria-labelledby="doc-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="modal-kicker" id="doc-modal-path">README.md</span>
+          <h3 id="doc-modal-title">Documentation</h3>
+        </div>
+        <div class="modal-actions">
+          <a id="doc-modal-gh" href="#" target="_blank" rel="noopener" class="btn btn-outline btn-sm">View on GitHub</a>
+          <button type="button" id="doc-modal-close" class="icon-btn" aria-label="Close documentation modal">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body markdown-body" id="doc-modal-body">
+        Loading documentation...
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

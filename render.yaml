@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: upes-backend-gateway
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+
+  - type: web
+    name: upes-student-management-pbl
+    runtime: docker
+    rootDir: PBL
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DATABASE_PATH
+        value: /app/data/students.db

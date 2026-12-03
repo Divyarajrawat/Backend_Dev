@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 01: HTTP, Cookies, Sessions & REST API | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">THEORY UNIT 01</span>
+      <h1>HTTP, Cookies, Sessions &amp; REST API</h1>
+      <p>Understanding stateless HTTP request/response lifecycles, <code>Set-Cookie</code> security flags, server-side session stores, and RESTful resource semantics.</p>
+      <div class="sp-tags"><span>HTTP/1.1</span><span>Cookies</span><span>express-session</span><span>REST</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive HTTP &amp; Cookie/Session Inspector</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+        <button class="sp-btn sp-btn-primary" type="button" data-sim="cookie">Simulate Set-Cookie Header</button>
+        <button class="sp-btn" type="button" data-sim="session">Simulate Server Session Handshake</button>
+        <button class="sp-btn" type="button" data-sim="rest">Simulate REST POST /api/items (201)</button>
+      </div>
+      <div id="u1-out" class="sp-output">Click any simulation above to inspect HTTP headers, cookie flags, and payloads.</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. Cookies vs Server Sessions</h2>
+      <table class="sp-table">
+        <thead><tr><th>Aspect</th><th>HTTP Cookie</th><th>Server-Side Session</th></tr></thead>
+        <tbody>
+          <tr><td>Storage Location</td><td>Browser (<code>document.cookie</code> / jar)</td><td>Server memory / Redis (only ID in cookie)</td></tr>
+          <tr><td>Security</td><td><code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Lax</code></td><td>Opaque signed session ID prevents tampering</td></tr>
+          <tr><td>Size Limit</td><td>~4 KB per cookie</td><td>Limited only by server/Redis storage</td></tr>
+        </tbody>
+      </table>
+      <h3>How to Run Node.js Demo</h3>
+      <pre class="sp-pre">cd Theory/Unit01-HTTP-Cookies-Sessions-REST
+npm install && npm start
+curl -i -c cookies.txt http://localhost:4001/api/cookie-demo</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const out = document.getElementById("u1-out");
+    let visits = 0;
+    const sims = {
+      cookie: () => {
+        visits += 1;
+        return `GET /api/cookie-demo HTTP/1.1\n\nHTTP/1.1 200 OK\nSet-Cookie: visits=${visits}; Path=/; HttpOnly; SameSite=Lax\nContent-Type: application/json\n\n${JSON.stringify({ cookieVisits: visits }, null, 2)}`;
+      },
+      session: () =>
+        `POST /api/session/login HTTP/1.1\nBody: {"username":"upes_student"}\n\nHTTP/1.1 200 OK\nSet-Cookie: connect.sid=s%3A9f8e7d6c.hmacSignature; HttpOnly; SameSite=Lax\n\n${JSON.stringify({ sessionId: "9f8e7d6c", user: { username: "upes_student" }, views: 1 }, null, 2)}`,
+      rest: () =>
+        `POST /api/items HTTP/1.1\nContent-Type: application/json\nBody: {"title":"REST Statelessness"}\n\nHTTP/1.1 201 Created\n\n${JSON.stringify({ id: 2, title: "REST Statelessness", status: "active" }, null, 2)}`
+    };
+    document.querySelectorAll("[data-sim]").forEach((b) => {
+      b.addEventListener("click", () => { out.textContent = sims[b.dataset.sim](); });
+    });
+  </script>
+</body>
+</html>

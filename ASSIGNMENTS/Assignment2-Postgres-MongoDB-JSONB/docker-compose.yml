@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: a2_postgres_jsonb
+    environment:
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: jsonb_lab
+    ports:
+      - "5433:5432"
+
+  mongodb:
+    image: mongo:7
+    container_name: a2_mongodb
+    ports:
+      - "27018:27017"

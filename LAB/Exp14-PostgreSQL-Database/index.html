@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 14: PostgreSQL Relational Database | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 14</span>
+      <h1>PostgreSQL Relational Database &amp; SQL Joins</h1>
+      <p>Relational modeling with primary/foreign keys, <code>CHECK</code> &amp; <code>UNIQUE</code> constraints, multi-table <code>JOIN</code> aggregations, ACID transactions, and Node.js <code>pg</code> driver integration.</p>
+      <div class="sp-tags"><span>PostgreSQL</span><span>SQL</span><span>ACID</span><span>Docker</span><span>Node pg</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive Relational Query Simulator</h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <button class="sp-btn sp-btn-primary" type="button" data-q="join">Run INNER JOIN Query</button>
+        <button class="sp-btn" type="button" data-q="agg">Run GROUP BY Aggregation</button>
+        <button class="sp-btn" type="button" data-q="constraint">Test CHECK Constraint (CGPA = 11.5)</button>
+      </div>
+      <div id="pg-out" class="sp-output">Select a SQL operation above to inspect query and output.</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. Relational Schema (<code>schema.sql</code>)</h2>
+      <pre class="sp-pre">students (student_id PK, sap_id UNIQUE, full_name, email UNIQUE, cgpa CHECK 0..10)
+courses  (course_id PK, course_code UNIQUE, title, credits CHECK 1..6)
+enrollments (enrollment_id PK, student_id FK -> students, course_id FK -> courses, UNIQUE(student_id, course_id))</pre>
+      <h3>How to Run with Docker + Node.js</h3>
+      <pre class="sp-pre">cd LAB/Exp14-PostgreSQL-Database
+docker compose up -d
+cp .env.example .env
+npm install
+npm start</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const out = document.getElementById("pg-out");
+    const samples = {
+      join: `SELECT s.sap_id, s.full_name, c.course_code, e.grade\nFROM enrollments e JOIN students s ... JOIN courses c ...;\n\n` +
+        `sap_id  | full_name     | course_code | grade\n--------+---------------+-------------+------\n5900101 | Aarav Sharma  | CSFS3008    | A+\n5900102 | Meera Nair    | CSFS3008    | O\n5900103 | Rohan Verma   | CSFS3012    | A`,
+      agg: `SELECT c.course_code, COUNT(e.enrollment_id), ROUND(AVG(s.cgpa),2)\nFROM courses c LEFT JOIN enrollments e ...\n\n` +
+        `course_code | enrolled_count | avg_cgpa\n------------+----------------+---------\nCSFS3008    | 2              | 9.10\nCSFS3012    | 1              | 8.40`,
+      constraint: `INSERT INTO students (sap_id, full_name, email, cgpa) VALUES ('5900999', 'Test', 't@upes.ac.in', 11.5);\n\nERROR: new row for relation "students" violates check constraint "students_cgpa_check"`
+    };
+    document.querySelectorAll("[data-q]").forEach((b) => {
+      b.addEventListener("click", () => { out.textContent = samples[b.dataset.q]; });
+    });
+  </script>
+</body>
+</html>

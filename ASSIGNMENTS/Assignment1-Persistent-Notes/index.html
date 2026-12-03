@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 1: Persistent Notes App | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <span id="storage-mode" class="sp-badge" style="margin:0;">Storage: Checking API...</span>
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">ASSIGNMENT 01</span>
+      <h1>Persistent Notes Application with Database &amp; Tests</h1>
+      <p>Full CRUD Notes workspace powered by FastAPI + SQLite (`backend_app.py`), with automatic browser `localStorage` fallback when served statically, plus automated Pytest verification (`test_notes.py`).</p>
+      <div class="sp-tags"><span>FastAPI</span><span>SQLite</span><span>Pytest</span><span>localStorage</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <div class="sp-grid-2">
+      <section class="sp-card">
+        <h2>Create / Edit Note</h2>
+        <form id="note-form" style="display:grid; gap:0.65rem;">
+          <input id="note-title" class="sp-input" placeholder="Note Title" required maxlength="120" />
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <select id="note-cat" class="sp-select">
+              <option value="General">General</option>
+              <option value="Lab">Lab</option>
+              <option value="Theory">Theory</option>
+              <option value="Exam">Exam</option>
+            </select>
+            <label style="white-space:nowrap; font-size:0.86rem;">
+              <input id="note-pin" type="checkbox" /> Pin Note
+            </label>
+          </div>
+          <textarea id="note-body" class="sp-textarea" rows="4" placeholder="Write your study note..." required></textarea>
+          <button class="sp-btn sp-btn-primary" type="submit">Save Persistent Note</button>
+        </form>
+      </section>
+
+      <section class="sp-card">
+        <h2>Saved Notes</h2>
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+          <input id="note-search" class="sp-input" placeholder="Search notes..." />
+          <select id="note-filter" class="sp-select" style="max-width:140px;">
+            <option value="all">All</option>
+            <option value="General">General</option>
+            <option value="Lab">Lab</option>
+            <option value="Theory">Theory</option>
+            <option value="Exam">Exam</option>
+          </select>
+        </div>
+        <div id="notes-list" class="notes-list"></div>
+      </section>
+    </div>
+
+    <section class="sp-card">
+      <h2>How to Run Backend &amp; Automated Tests</h2>
+      <pre class="sp-pre">cd ASSIGNMENTS/Assignment1-Persistent-Notes
+pip install -r requirements.txt
+pytest test_notes.py -v
+uvicorn backend_app:app --reload --port 8010</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

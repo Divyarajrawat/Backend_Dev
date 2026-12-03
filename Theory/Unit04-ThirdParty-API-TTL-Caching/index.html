@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 04: Third-Party API & TTL Caching | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">THEORY UNIT 04</span>
+      <h1>Third-Party API Integration &amp; TTL Caching</h1>
+      <p>Protecting rate-limited external APIs and reducing response latency using an in-memory Time-To-Live (TTL) cache with <code>X-Cache: HIT/MISS</code> telemetry.</p>
+      <div class="sp-tags"><span>TTL Cache</span><span>X-Cache</span><span>Node.js</span><span>Python</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Live TTL Cache Simulator (TTL = 8 seconds)</h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <input id="city-in" class="sp-input" style="max-width:220px;" value="Dehradun" />
+        <button id="fetch-cache-btn" class="sp-btn sp-btn-primary" type="button">Request /api/weather</button>
+        <button id="clear-cache-btn" class="sp-btn" type="button">Evict Cache</button>
+      </div>
+      <div id="cache-out" class="sp-output">Click "Request /api/weather" twice within 8s to observe MISS (250ms) -> HIT (1ms).</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. How to Run Python &amp; Node.js Demos</h2>
+      <pre class="sp-pre"># Python TTL cache benchmark
+cd Theory/Unit04-ThirdParty-API-TTL-Caching
+python cache_demo.py
+
+# Node.js Express TTL server
+npm install && npm start</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const TTL = 8000;
+    const mem = new Map();
+    const out = document.getElementById("cache-out");
+
+    document.getElementById("fetch-cache-btn").addEventListener("click", async () => {
+      const city = document.getElementById("city-in").value.trim() || "Dehradun";
+      const key = city.toLowerCase();
+      const entry = mem.get(key);
+      if (entry && entry.exp > Date.now()) {
+        const rem = ((entry.exp - Date.now()) / 1000).toFixed(1);
+        out.textContent = `X-Cache: HIT | X-Cache-TTL-Remaining: ${rem}s | Latency: 1 ms\n\n` + JSON.stringify(entry.data, null, 2);
+      } else {
+        out.textContent = "X-Cache: MISS -> calling upstream API (250ms)...";
+        await new Promise((r) => setTimeout(r, 250));
+        const data = { city, tempC: 23, condition: "Clear", fetchedAt: new Date().toISOString() };
+        mem.set(key, { data, exp: Date.now() + TTL });
+        out.textContent = `X-Cache: MISS | X-Cache-TTL-Remaining: 8.0s | Latency: 251 ms\n\n` + JSON.stringify(data, null, 2);
+      }
+    });
+    document.getElementById("clear-cache-btn").addEventListener("click", () => {
+      mem.clear();
+      out.textContent = "Cache cleared. Next request will be a MISS.";
+    });
+  </script>
+</body>
+</html>

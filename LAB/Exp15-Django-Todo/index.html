@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 15: Django To-Do Application | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 15</span>
+      <h1>Django To-Do Application (MTV Architecture)</h1>
+      <p>Complete Django web application using ORM models, CSRF-protected <code>ModelForm</code>, URL dispatcher, Django Templates, Admin integration, and automated <code>TestCase</code> tests.</p>
+      <div class="sp-tags"><span>Python</span><span>Django 5</span><span>SQLite ORM</span><span>ModelForm</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive Django MTV Flow Preview</h2>
+      <form id="dj-form" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <input id="dj-title" class="sp-input" style="flex:1; min-width:200px;" placeholder="New To-Do item..." required />
+        <select id="dj-prio" class="sp-select" style="max-width:140px;">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <button class="sp-btn sp-btn-primary" type="submit">Add Task</button>
+      </form>
+      <div id="dj-list" style="display:grid; gap:0.5rem;"></div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. How to Run Django Server &amp; Tests</h2>
+      <pre class="sp-pre">cd LAB/Exp15-Django-Todo
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py makemigrations todo
+python manage.py migrate
+python manage.py test
+python manage.py runserver 8001</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const key = "upes_exp15_dj_sim";
+    let items = JSON.parse(localStorage.getItem(key) || '[{"id":1,"title":"Run Django migrations","priority":"high","completed":true}]');
+    const list = document.getElementById("dj-list");
+    function render() {
+      localStorage.setItem(key, JSON.stringify(items));
+      list.innerHTML = items.map(t => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:0.6rem 0.85rem;border:1px solid var(--border);border-radius:8px;">
+          <span style="${t.completed ? 'text-decoration:line-through;color:var(--muted);' : ''}"><strong>${t.title}</strong> [${t.priority}]</span>
+          <div style="display:flex;gap:0.4rem;">
+            <button class="sp-btn" onclick="window.__djToggle(${t.id})">Toggle</button>
+            <button class="sp-btn" onclick="window.__djDel(${t.id})">Delete</button>
+          </div>
+        </div>`).join("");
+    }
+    window.__djToggle = (id) => { items = items.map(x => x.id === id ? {...x, completed: !x.completed} : x); render(); };
+    window.__djDel = (id) => { items = items.filter(x => x.id !== id); render(); };
+    document.getElementById("dj-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      items.unshift({ id: Date.now(), title: document.getElementById("dj-title").value.trim(), priority: document.getElementById("dj-prio").value, completed: false });
+      e.target.reset();
+      render();
+    });
+    render();
+  </script>
+</body>
+</html>

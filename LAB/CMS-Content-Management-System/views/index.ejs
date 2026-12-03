@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>CMS SSR View</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:860px;margin:2rem auto;padding:0 1rem;">
+  <h1>CMS Server-Side Rendered Feed</h1>
+  <p>Total articles: <strong><%= posts.length %></strong> | API: <code>/api/posts</code></p>
+  <% posts.forEach(p => { %>
+    <article style="border:1px solid #e2e8f0;border-radius:10px;padding:1rem;margin-bottom:1rem;">
+      <small><%= p.category %> &middot; <strong><%= p.status %></strong> &middot; <%= p.author %></small>
+      <h2 style="margin:0.35rem 0;"><%= p.title %></h2>
+      <p><%= p.body %></p>
+    </article>
+  <% }) %>
+</body>
+</html>

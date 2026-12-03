@@ -1,0 +1,25 @@
+name: Static Portal Verification
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify required files and internal links
+        run: |
+          python - << 'EOF'
+          from pathlib import Path
+          required = [
+              "index.html", "style.css", "script.js", "config.js", "README.md",
+              "render.yaml", "backend/server.js", "PBL/main.py", "PBL/automationTesting.py"
+          ]
+          for item in required:
+              assert Path(item).exists(), f"Missing required file: {item}"
+          print("All core portal files verified.")
+          EOF

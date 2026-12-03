@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 04: Bootstrap 5 vs Tailwind CSS | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 04</span>
+      <h1>Bootstrap 5 vs Tailwind CSS</h1>
+      <p>Side-by-side implementation of the exact same responsive Student Course Dashboard using Bootstrap 5 (component-driven) and Tailwind CSS (utility-first).</p>
+      <div class="sp-tags"><span>Bootstrap 5</span><span>Tailwind CSS</span><span>Responsive Grid</span><span>UI Architecture</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Live Interactive Framework Switcher</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-bottom:1rem;">
+        <button class="sp-btn sp-btn-primary" id="btn-bs" type="button">Preview Bootstrap 5 Version</button>
+        <button class="sp-btn" id="btn-tw" type="button">Preview Tailwind CSS Version</button>
+        <a class="sp-btn" href="bootstrap-demo.html" target="_blank">Open Bootstrap Page &nearr;</a>
+        <a class="sp-btn" href="tailwind-demo.html" target="_blank">Open Tailwind Page &nearr;</a>
+      </div>
+      <iframe id="framework-frame" class="demo-frame" src="bootstrap-demo.html" title="Bootstrap vs Tailwind Live Preview"></iframe>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. Architectural Comparison Matrix</h2>
+      <table class="sp-table">
+        <thead>
+          <tr><th>Dimension</th><th>Bootstrap 5</th><th>Tailwind CSS</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Design Philosophy</td><td>Pre-styled components (<code>.card</code>, <code>.btn-primary</code>, <code>.navbar</code>)</td><td>Low-level utility primitives (<code>flex</code>, <code>p-6</code>, <code>rounded-xl</code>)</td></tr>
+          <tr><td>Grid System</td><td>12-column flexbox grid (<code>.row</code>, <code>.col-md-4</code>)</td><td>CSS Grid &amp; Flexbox utilities (<code>grid-cols-1 md:grid-cols-3</code>)</td></tr>
+          <tr><td>Customization</td><td>Sass variables &amp; CSS custom properties</td><td><code>tailwind.config.js</code> &amp; arbitrary values</td></tr>
+          <tr><td>Best Fit</td><td>Rapid internal admin panels &amp; uniform UI</td><td>Custom brand design systems &amp; bespoke UI</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const frame = document.getElementById("framework-frame");
+    const btnBs = document.getElementById("btn-bs");
+    const btnTw = document.getElementById("btn-tw");
+    btnBs.addEventListener("click", () => {
+      frame.src = "bootstrap-demo.html";
+      btnBs.classList.add("sp-btn-primary");
+      btnTw.classList.remove("sp-btn-primary");
+    });
+    btnTw.addEventListener("click", () => {
+      frame.src = "tailwind-demo.html";
+      btnTw.classList.add("sp-btn-primary");
+      btnBs.classList.remove("sp-btn-primary");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 07 & 08: ES6 Modules, DOM & Events | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 07 &amp; 08</span>
+      <h1>ES6 Modules, DOM Manipulation &amp; Event Handling</h1>
+      <p>Clean ES6 <code>import/export</code> module architecture, async Promise simulation, DOM creation/mutation, Event Delegation, and a live Event Capturing vs Bubbling visualizer.</p>
+      <div class="sp-tags"><span>ES6 Modules</span><span>DOM API</span><span>Event Delegation</span><span>Async/Await</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <div id="module-warning" class="sp-card" hidden style="border-color:#f59e0b;">
+      <strong>Heads up:</strong> Browser ES Modules (<code>&lt;script type="module"&gt;</code>) require an HTTP server (<code>python -m http.server 8000</code> or VS Code Live Server) rather than <code>file://</code>.
+    </div>
+
+    <div class="sp-grid-2">
+      <!-- DOM Task Manager using Event Delegation -->
+      <section class="sp-card">
+        <h2>1. ES6 Module Task Manager (Event Delegation)</h2>
+        <form id="task-form" style="display:flex; gap:0.5rem; margin-bottom:0.85rem;">
+          <input id="task-input" class="sp-input" placeholder="Add a backend study task..." required />
+          <button class="sp-btn sp-btn-primary" type="submit">Add</button>
+        </form>
+        <ul id="task-list" class="task-list"></ul>
+        <p style="font-size:0.82rem; color:var(--muted); margin-bottom:0;">
+          A single <code>click</code> listener on <code>#task-list</code> handles both Toggle &amp; Delete for dynamically created items.
+        </p>
+      </section>
+
+      <!-- Event Propagation Visualizer -->
+      <section class="sp-card">
+        <h2>2. Event Capturing &amp; Bubbling Visualizer</h2>
+        <div style="margin-bottom:0.65rem;">
+          <label><input type="checkbox" id="stop-prop" /> Call <code>e.stopPropagation()</code> at Inner Box</label>
+        </div>
+        <div id="outer-box" class="prop-box prop-outer">
+          Outer (<code>div#outer-box</code>)
+          <div id="middle-box" class="prop-box prop-middle">
+            Middle (<code>div#middle-box</code>)
+            <button id="inner-btn" type="button" class="sp-btn sp-btn-primary">Click Inner Button</button>
+          </div>
+        </div>
+        <div id="event-log" class="sp-output" style="margin-top:0.75rem;">Click the inner button to trace Capturing (top-down) and Bubbling (bottom-up) phases.</div>
+      </section>
+    </div>
+
+    <section class="sp-card">
+      <h2>3. Async / Await &amp; Module Structure</h2>
+      <div class="sp-grid-2">
+        <div>
+          <button id="async-fetch-btn" type="button" class="sp-btn sp-btn-primary">Run Async ES6 Pipeline</button>
+          <div id="async-out" class="sp-output" style="margin-top:0.75rem;">Click to simulate Promise + async/await state hydration.</div>
+        </div>
+        <pre class="sp-pre">LAB/Exp07_08-ES6-DOM-Events/
+├── index.html
+├── style.css
+├── main.js                (Entry ES module)
+└── modules/
+    ├── domUtils.js        (DOM builder helpers)
+    └── taskStore.js       (Class + localStorage store)</pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    if (location.protocol === "file:") {
+      document.getElementById("module-warning").hidden = false;
+    }
+  </script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Assignment 2: PostgreSQL JSONB vs MongoDB | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">ASSIGNMENT 02</span>
+      <h1>PostgreSQL JSONB vs MongoDB Comparison</h1>
+      <p>Side-by-side schema modeling, GIN vs Multikey B-Tree indexing, containment queries, ACID trade-offs, and practical Docker + Python implementation.</p>
+      <div class="sp-tags"><span>PostgreSQL JSONB</span><span>GIN Index</span><span>MongoDB</span><span>BSON</span><span>Docker</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive Query Side-by-Side Explorer</h2>
+      <div class="sp-tabs">
+        <button class="sp-tab active" type="button" data-cmp="containment">Array Containment Query</button>
+        <button class="sp-tab" type="button" data-cmp="indexing">Index Definition</button>
+        <button class="sp-tab" type="button" data-cmp="nested">Nested Existence Check</button>
+      </div>
+      <div class="sp-grid-2">
+        <div>
+          <h3>PostgreSQL (<code>JSONB</code>)</h3>
+          <pre id="cmp-pg" class="sp-pre"></pre>
+        </div>
+        <div>
+          <h3>MongoDB (<code>BSON</code>)</h3>
+          <pre id="cmp-mg" class="sp-pre"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. Trade-off Comparison Matrix</h2>
+      <table class="sp-table">
+        <thead><tr><th>Criteria</th><th>PostgreSQL JSONB</th><th>MongoDB</th></tr></thead>
+        <tbody>
+          <tr><td>Primary Model</td><td>Relational + Hybrid JSONB</td><td>Document-First (BSON)</td></tr>
+          <tr><td>Array / Key Index</td><td>GIN Index (<code>USING GIN</code>)</td><td>Multikey B-Tree Index</td></tr>
+          <tr><td>Cross-Entity Joins</td><td>Native SQL <code>JOIN</code> + FK constraints</td><td><code>$lookup</code> aggregation stage</td></tr>
+          <tr><td>Horizontal Scaling</td><td>Read replicas / Citus sharding</td><td>Native shard keys &amp; replica sets</td></tr>
+        </tbody>
+      </table>
+      <h3>How to Run Stack &amp; Benchmark</h3>
+      <pre class="sp-pre">cd ASSIGNMENTS/Assignment2-Postgres-MongoDB-JSONB
+docker compose up -d
+python benchmark_comparison.py</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const DATA = {
+      containment: {
+        pg: `SELECT sap_id, profile->>'name'\nFROM student_profiles\nWHERE profile @> '{"skills": ["Docker"]}';`,
+        mg: `db.student_profiles.find(\n  { skills: "Docker" },\n  { sap_id: 1, name: 1, _id: 0 }\n);`
+      },
+      indexing: {
+        pg: `CREATE INDEX idx_profiles_gin\nON student_profiles\nUSING GIN (profile);`,
+        mg: `db.student_profiles.createIndex(\n  { skills: 1 }\n);`
+      },
+      nested: {
+        pg: `SELECT sap_id, profile->'internship'->>'company'\nFROM student_profiles\nWHERE profile ? 'internship';`,
+        mg: `db.student_profiles.find(\n  { internship: { $exists: true } },\n  { sap_id: 1, "internship.company": 1 }\n);`
+      }
+    };
+    function show(k) {
+      document.getElementById("cmp-pg").textContent = DATA[k].pg;
+      document.getElementById("cmp-mg").textContent = DATA[k].mg;
+    }
+    show("containment");
+    document.querySelectorAll("[data-cmp]").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("[data-cmp]").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        show(b.dataset.cmp);
+      });
+    });
+  </script>
+</body>
+</html>

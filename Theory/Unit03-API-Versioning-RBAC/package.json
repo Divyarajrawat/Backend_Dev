@@ -1,0 +1,7 @@
+{
+  "name": "theory-unit03-api-versioning-rbac",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "express": "^4.19.2" }
+}

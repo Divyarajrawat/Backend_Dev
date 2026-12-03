@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 01: HTML5 Elements | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 01</span>
+      <h1>HTML5 Semantic &amp; Interactive Elements</h1>
+      <p>Comprehensive demonstration of modern HTML5 semantic landmarks, rich form controls, SVG &amp; Canvas graphics, tables, interactive disclosure/dialog elements, and accessibility tags.</p>
+      <div class="sp-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Semantic Web</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <!-- 1. Semantic Landmarks & Text-Level Semantics -->
+    <section class="sp-card">
+      <h2>1. Semantic Layout &amp; Text-Level Elements</h2>
+      <div class="semantic-demo">
+        <header class="sem-box"><code>&lt;header&gt;</code> &mdash; UPES Academic Showcase Header</header>
+        <nav class="sem-box" aria-label="Sample internal navigation">
+          <code>&lt;nav&gt;</code> &mdash;
+          <a href="#forms-sec">Forms</a> &middot;
+          <a href="#media-sec">Graphics &amp; Media</a> &middot;
+          <a href="#table-sec">Data Table</a>
+        </nav>
+        <div class="sem-grid">
+          <article class="sem-box">
+            <h3><code>&lt;article&gt;</code> Backend Curriculum</h3>
+            <p>
+              HTML5 introduces <mark>semantic elements</mark> like <code>&lt;time datetime="2026-08-01"&gt;</code> (<time datetime="2026-08-01">Aug 2026</time>),
+              keyboard hints like <kbd>Ctrl</kbd> + <kbd>S</kbd>, and abbreviations such as <abbr title="HyperText Markup Language 5">HTML5</abbr>.
+            </p>
+            <blockquote cite="https://html.spec.whatwg.org/">
+              "Authors are encouraged to use semantic elements to convey document structure rather than generic containers."
+            </blockquote>
+          </article>
+          <aside class="sem-box">
+            <h3><code>&lt;aside&gt;</code> Course Metrics</h3>
+            <label for="course-progress">Lab Completion (<code>&lt;progress&gt;</code>):</label>
+            <progress id="course-progress" value="75" max="100">75%</progress>
+            <label for="server-health" style="display:block;margin-top:0.75rem;">Health Score (<code>&lt;meter&gt;</code>):</label>
+            <meter id="server-health" min="0" max="100" low="40" high="80" optimum="95" value="92">92/100</meter>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Interactive HTML5 Form Controls -->
+    <section class="sp-card" id="forms-sec">
+      <h2>2. HTML5 Form Controls, Datalist &amp; Output</h2>
+      <form id="html5-form" class="sp-grid-2">
+        <div>
+          <label for="student-email">Email (<code>type="email"</code>)</label>
+          <input class="sp-input" id="student-email" type="email" placeholder="student@stu.upes.ac.in" required />
+        </div>
+        <div>
+          <label for="lab-date">Submission Date (<code>type="date"</code>)</label>
+          <input class="sp-input" id="lab-date" type="date" value="2026-09-15" required />
+        </div>
+        <div>
+          <label for="tech-choice">Preferred Stack (<code>&lt;datalist&gt;</code>)</label>
+          <input class="sp-input" id="tech-choice" list="stacks-list" placeholder="Pick or type a stack" />
+          <datalist id="stacks-list">
+            <option value="Node.js + Express"></option>
+            <option value="Python + FastAPI"></option>
+            <option value="Django + PostgreSQL"></option>
+            <option value="MongoDB + Mongoose"></option>
+          </datalist>
+        </div>
+        <div>
+          <label for="accent-color">Theme Color (<code>type="color"</code>) &amp; Score (<code>type="range"</code>)</label>
+          <div style="display:flex;gap:0.75rem;align-items:center;">
+            <input id="accent-color" type="color" value="#4f46e5" />
+            <input id="lab-score" type="range" min="0" max="100" value="88" style="flex:1;" />
+            <output id="score-out" for="lab-score">88</output>
+          </div>
+        </div>
+        <div style="grid-column: 1 / -1; display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <button class="sp-btn sp-btn-primary" type="submit">Validate &amp; Preview Submission</button>
+          <button class="sp-btn" type="button" id="open-dialog-btn">Open Native &lt;dialog&gt;</button>
+        </div>
+      </form>
+      <div class="sp-output" id="form-result" style="margin-top:0.85rem;">Submit the form to inspect native HTML5 constraint validation output.</div>
+
+      <dialog id="native-dialog">
+        <h3>Native HTML5 <code>&lt;dialog&gt;</code> Modal</h3>
+        <p>This modal uses the browser's built-in top-layer <code>dialog.showModal()</code> API with zero external libraries.</p>
+        <form method="dialog">
+          <button class="sp-btn sp-btn-primary">Close Dialog</button>
+        </form>
+      </dialog>
+    </section>
+
+    <!-- 3. Canvas, SVG, Details/Summary -->
+    <section class="sp-card" id="media-sec">
+      <h2>3. Graphics (<code>&lt;canvas&gt;</code> &amp; <code>&lt;svg&gt;</code>) &amp; Disclosure</h2>
+      <div class="sp-grid-2">
+        <div>
+          <h3>Interactive HTML5 <code>&lt;canvas&gt;</code></h3>
+          <canvas id="demo-canvas" width="460" height="190"></canvas>
+          <div style="margin-top:0.5rem;">
+            <button type="button" class="sp-btn" id="redraw-canvas">Redraw Request Flow</button>
+          </div>
+        </div>
+        <div>
+          <h3>Inline <code>&lt;figure&gt;</code> &amp; <code>&lt;svg&gt;</code> Diagram</h3>
+          <figure class="svg-figure">
+            <svg viewBox="0 0 360 130" width="100%" role="img" aria-label="Client Server Database Diagram">
+              <rect x="10" y="35" width="90" height="55" rx="8" fill="#4f46e5" opacity="0.18" stroke="#4f46e5" stroke-width="2"/>
+              <text x="55" y="67" text-anchor="middle" font-size="13" fill="currentColor" font-weight="700">Client</text>
+              <line x1="100" y1="62" x2="135" y2="62" stroke="#0ea5e9" stroke-width="2.5"/>
+              <rect x="135" y="35" width="90" height="55" rx="8" fill="#0ea5e9" opacity="0.18" stroke="#0ea5e9" stroke-width="2"/>
+              <text x="180" y="67" text-anchor="middle" font-size="13" fill="currentColor" font-weight="700">API Server</text>
+              <line x1="225" y1="62" x2="260" y2="62" stroke="#10b981" stroke-width="2.5"/>
+              <rect x="260" y="35" width="90" height="55" rx="8" fill="#10b981" opacity="0.18" stroke="#10b981" stroke-width="2"/>
+              <text x="305" y="67" text-anchor="middle" font-size="13" fill="currentColor" font-weight="700">Database</text>
+            </svg>
+            <figcaption>Fig 1.1 &mdash; Three-tier backend request pipeline rendered with inline SVG.</figcaption>
+          </figure>
+          <details style="margin-top:0.75rem;">
+            <summary><strong>Click to expand <code>&lt;details&gt;</code>:</strong> Why semantic HTML5 matters</summary>
+            <p>Screen readers, search crawlers, and browser reader modes rely on landmark elements (<code>main</code>, <code>nav</code>, <code>article</code>) and native form controls for accessibility.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Semantic Data Table & How to Run -->
+    <section class="sp-card" id="table-sec">
+      <h2>4. Element Reference Table &amp; Execution Guide</h2>
+      <table class="sp-table">
+        <thead>
+          <tr><th>Category</th><th>Elements Demonstrated</th><th>Purpose</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Document Landmarks</td><td><code>header, nav, main, section, article, aside, footer</code></td><td>Accessible page structure</td></tr>
+          <tr><td>Forms &amp; Inputs</td><td><code>form, label, input[email/date/color/range], datalist, output</code></td><td>Client-side validation &amp; UX</td></tr>
+          <tr><td>Interactive &amp; Media</td><td><code>dialog, details, summary, progress, meter, canvas, svg</code></td><td>Rich native interactivity</td></tr>
+        </tbody>
+      </table>
+      <h3>How to Run</h3>
+      <pre class="sp-pre">python -m http.server 8000
+# Open http://localhost:8000/LAB/Exp01-HTML5-Elements/index.html</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

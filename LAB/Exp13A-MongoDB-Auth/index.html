@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 13A: MongoDB Authentication | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 13A</span>
+      <h1>MongoDB Authentication (Mongoose + bcrypt + JWT)</h1>
+      <p>Complete authentication service using Mongoose schemas, salted <code>bcryptjs</code> password hashing, stateless JWT signing, and Bearer token route protection.</p>
+      <div class="sp-tags"><span>MongoDB</span><span>Mongoose</span><span>bcryptjs</span><span>JWT</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive Auth Flow (Live Server or Local Simulator)</h2>
+      <div class="sp-grid-2">
+        <form id="reg-form" style="display:grid; gap:0.6rem;">
+          <h3>Register User (<code>POST /api/auth/register</code>)</h3>
+          <input id="reg-name" class="sp-input" placeholder="Full Name" required />
+          <input id="reg-email" type="email" class="sp-input" placeholder="Email" required />
+          <input id="reg-pass" type="password" class="sp-input" placeholder="Password (min 6 chars)" minlength="6" required />
+          <button class="sp-btn sp-btn-primary" type="submit">Register</button>
+        </form>
+        <form id="login-form" style="display:grid; gap:0.6rem;">
+          <h3>Login &amp; Verify JWT (<code>POST /api/auth/login</code>)</h3>
+          <input id="log-email" type="email" class="sp-input" placeholder="Email" required />
+          <input id="log-pass" type="password" class="sp-input" placeholder="Password" required />
+          <button class="sp-btn sp-btn-primary" type="submit">Login &amp; Inspect Token</button>
+        </form>
+      </div>
+      <div id="auth-out" class="sp-output" style="margin-top:0.85rem;">Register or log in to inspect hashed credentials and JWT structure.</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. How to Run with MongoDB</h2>
+      <pre class="sp-pre"># 1. Start MongoDB locally or via Docker
+docker run -d --name upes-mongo -p 27017:27017 mongo:7
+
+# 2. Configure and start Express API
+cd LAB/Exp13A-MongoDB-Auth
+cp .env.example .env
+npm install
+npm start</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const out = document.getElementById("auth-out");
+    const simUsers = {};
+
+    async function tryApi(url, body) {
+      const res = await fetch("http://localhost:3013" + url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body)
+      });
+      return { status: res.status, data: await res.json() };
+    }
+
+    document.getElementById("reg-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = {
+        name: document.getElementById("reg-name").value.trim(),
+        email: document.getElementById("reg-email").value.trim(),
+        password: document.getElementById("reg-pass").value
+      };
+      try {
+        const r = await tryApi("/api/auth/register", body);
+        out.textContent = `Live MongoDB API (HTTP ${r.status}):\n` + JSON.stringify(r.data, null, 2);
+      } catch {
+        simUsers[body.email] = { ...body, hash: "$2a$10$simulatedBcryptSaltHash..." };
+        out.textContent = "Simulated Registration (start server on :3013 for real MongoDB):\n" +
+          JSON.stringify({ name: body.name, email: body.email, passwordHash: simUsers[body.email].hash }, null, 2);
+      }
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = {
+        email: document.getElementById("log-email").value.trim(),
+        password: document.getElementById("log-pass").value
+      };
+      try {
+        const r = await tryApi("/api/auth/login", body);
+        out.textContent = `Live MongoDB Login (HTTP ${r.status}):\n` + JSON.stringify(r.data, null, 2);
+      } catch {
+        const u = simUsers[body.email];
+        if (!u || u.password !== body.password) {
+          out.textContent = "Simulated 401 Unauthorized: Register the user first or verify password.";
+          return;
+        }
+        const header = btoa(JSON.stringify({ alg: "HS256", typ: "JWT" }));
+        const payload = btoa(JSON.stringify({ email: u.email, role: "student", iat: Math.floor(Date.now() / 1000) }));
+        out.textContent = `Simulated JWT Issued:\n${header}.${payload}.simulated_signature`;
+      }
+    });
+  </script>
+</body>
+</html>

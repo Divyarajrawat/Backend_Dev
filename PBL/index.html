@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBL Project: Student Management REST API | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <span id="pbl-status" class="sp-badge" style="margin:0;">API Mode: Checking localhost:8000...</span>
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">CAPSTONE PBL PROJECT</span>
+      <h1>Student Management REST API (FastAPI + Docker + Pytest + CI/CD)</h1>
+      <p>Full CRUD microservice with Pydantic v2 schema validation, SQLite volume persistence, structured request logging middleware, health checks, Docker Compose, and GitHub Actions CI.</p>
+      <div class="sp-tags"><span>Python</span><span>FastAPI</span><span>Docker</span><span>Pytest</span><span>GitHub Actions</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <div class="sp-grid-2">
+      <section class="sp-card">
+        <h2>1. Interactive Student API Client</h2>
+        <form id="pbl-form" style="display:grid; gap:0.55rem;">
+          <div style="display:flex; gap:0.5rem;">
+            <input id="s-sap" class="sp-input" placeholder="SAP ID (e.g. 590012345)" required />
+            <input id="s-roll" class="sp-input" placeholder="Roll No (e.g. R214223001)" required />
+          </div>
+          <input id="s-name" class="sp-input" placeholder="Full Name" required />
+          <input id="s-email" type="email" class="sp-input" placeholder="student@stu.upes.ac.in" required />
+          <div style="display:flex; gap:0.5rem;">
+            <input id="s-prog" class="sp-input" value="B.Tech Full Stack" required />
+            <input id="s-sem" type="number" min="1" max="8" class="sp-input" value="5" style="max-width:90px;" required />
+            <input id="s-cgpa" type="number" step="0.01" min="0" max="10" class="sp-input" value="8.85" style="max-width:100px;" required />
+          </div>
+          <button class="sp-btn sp-btn-primary" type="submit">POST /api/v1/students</button>
+        </form>
+        <div id="pbl-log" class="sp-output" style="margin-top:0.75rem;">Submit a student record to test live FastAPI (:8000) or simulated local mode.</div>
+      </section>
+
+      <section class="sp-card">
+        <h2>2. Enrolled Students</h2>
+        <div id="pbl-list" style="display:grid; gap:0.5rem; max-height:360px; overflow-y:auto;"></div>
+      </section>
+    </div>
+
+    <section class="sp-card">
+      <h2>3. Run FastAPI, Docker &amp; Automated Pytest Suite</h2>
+      <pre class="sp-pre"># Option A: Local Python Virtual Environment
+cd PBL
+pip install -r requirements.txt
+pytest automationTesting.py -v
+uvicorn main:app --reload --port 8000   # Swagger UI: http://localhost:8000/docs
+
+# Option B: Docker Compose
+docker compose up --build -d
+curl http://localhost:8000/health</pre>
+    </section>
+  </main>
+
+  <script src="../assets/subpage.js"></script>
+  <script>
+    const API = "http://localhost:8000";
+    const LOCAL_KEY = "upes_pbl_students_sim";
+    let isLive = false;
+
+    const statusBadge = document.getElementById("pbl-status");
+    const logEl = document.getElementById("pbl-log");
+    const listEl = document.getElementById("pbl-list");
+
+    function getSim() {
+      return JSON.parse(localStorage.getItem(LOCAL_KEY) || "null") || [
+        { id: 1, sap_id: "590012345", roll_number: "R214223001", full_name: "Sample Student", email: "sample@stu.upes.ac.in", program: "B.Tech Full Stack", semester: 5, cgpa: 8.9 }
+      ];
+    }
+
+    async function checkLive() {
+      try {
+        const r = await fetch(`${API}/health`);
+        if (r.ok) {
+          isLive = true;
+          statusBadge.textContent = "API Mode: Live FastAPI (:8000)";
+          return;
+        }
+      } catch {}
+      isLive = false;
+      statusBadge.textContent = "API Mode: Local Browser Simulator";
+    }
+
+    async function refresh() {
+      const students = isLive ? await (await fetch(`${API}/api/v1/students`)).json() : getSim();
+      listEl.innerHTML = students.map(s => `
+        <div style="border:1px solid var(--border);border-radius:8px;padding:0.7rem;background:var(--surface-alt);display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+          <div>
+            <strong>${s.full_name}</strong> <small>(${s.sap_id})</small><br/>
+            <small style="color:var(--muted);">${s.program} · Sem ${s.semester} · CGPA ${s.cgpa}</small>
+          </div>
+          <button class="sp-btn" onclick="window.__pblDel(${s.id})">Delete</button>
+        </div>`).join("") || "<p>No student records.</p>";
+    }
+
+    window.__pblDel = async (id) => {
+      if (isLive) await fetch(`${API}/api/v1/students/${id}`, { method: "DELETE" });
+      else localStorage.setItem(LOCAL_KEY, JSON.stringify(getSim().filter(s => s.id !== id)));
+      refresh();
+    };
+
+    document.getElementById("pbl-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const body = {
+        sap_id: document.getElementById("s-sap").value.trim(),
+        roll_number: document.getElementById("s-roll").value.trim(),
+        full_name: document.getElementById("s-name").value.trim(),
+        email: document.getElementById("s-email").value.trim(),
+        program: document.getElementById("s-prog").value.trim(),
+        semester: Number(document.getElementById("s-sem").value),
+        cgpa: Number(document.getElementById("s-cgpa").value)
+      };
+      if (isLive) {
+        const res = await fetch(`${API}/api/v1/students`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+        const data = await res.json();
+        logEl.textContent = `HTTP ${res.status}\n` + JSON.stringify(data, null, 2);
+      } else {
+        const list = getSim();
+        const created = { id: Date.now(), ...body };
+        list.unshift(created);
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(list));
+        logEl.textContent = "Simulated 201 Created:\n" + JSON.stringify(created, null, 2);
+      }
+      e.target.reset();
+      refresh();
+    });
+
+    checkLive().then(refresh);
+  </script>
+</body>
+</html>

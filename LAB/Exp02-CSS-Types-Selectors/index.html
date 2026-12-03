@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 02: CSS Types & Selectors | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+  <link rel="stylesheet" href="external.css" />
+  <!-- Internal CSS Demonstration -->
+  <style>
+    .internal-box {
+      border-left: 5px solid #0ea5e9;
+      background: rgba(14, 165, 233, 0.1);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+    /* Specificity Demo: ID > Class > Element */
+    .cascade-target { color: #10b981; font-weight: 700; }
+    #cascade-id { color: #f59e0b; }
+    /* Combinators & Pseudo-classes */
+    .selector-list > li:nth-child(odd) { background: rgba(79, 70, 229, 0.08); }
+    .selector-list li::before { content: "→ "; color: #4f46e5; font-weight: 700; }
+    input[data-role="readonly-demo"] { border-style: dashed; opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 02</span>
+      <h1>CSS Types, Selectors &amp; Specificity</h1>
+      <p>Demonstrating Inline, Internal, External, and <code>@import</code> stylesheets alongside element, class, ID, attribute, combinator, pseudo-class, and pseudo-element selectors.</p>
+      <div class="sp-tags"><span>HTML5</span><span>CSS3</span><span>Specificity</span><span>Cascade</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Four Ways to Apply CSS</h2>
+      <div class="sp-grid-2">
+        <div class="external-box">
+          <h3>External CSS (<code>&lt;link rel="stylesheet" href="external.css"&gt;</code>)</h3>
+          <p>Best practice for production: cached by browsers and cleanly separates presentation from HTML.</p>
+        </div>
+        <div class="imported-box">
+          <h3>Imported CSS (<code>@import url("imported.css")</code>)</h3>
+          <p>Loaded inside <code>external.css</code> using an <code>@import</code> rule at the top of the stylesheet.</p>
+        </div>
+        <div class="internal-box">
+          <h3>Internal CSS (<code>&lt;style&gt;</code> in <code>&lt;head&gt;</code>)</h3>
+          <p>Embedded in the HTML document; useful for single-page overrides or critical above-the-fold CSS.</p>
+        </div>
+        <div style="border-left:5px solid #ef4444; background:rgba(239,68,68,0.1); padding:1rem; border-radius:10px;">
+          <h3>Inline CSS (<code>style="..."</code> attribute)</h3>
+          <p>Highest specificity among normal declarations (1,0,0,0); overrides external and internal rules.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. Selectors &amp; Cascade Priority Demo</h2>
+      <div class="sp-grid-2">
+        <div>
+          <p id="cascade-id" class="cascade-target" style="color:#ec4899;">
+            This paragraph has Element, Class (<code>.cascade-target</code>), ID (<code>#cascade-id</code>), AND Inline <code>style="color:#ec4899"</code>. Inline wins!
+          </p>
+          <p id="cascade-id" class="cascade-target">
+            Wait: this element has <code>#cascade-id</code> + <code>.cascade-target</code> (no inline style). ID specificity (0,1,0,0) beats class (0,0,1,0)!
+          </p>
+          <input class="sp-input" type="text" data-role="readonly-demo" value="Styled via attribute selector: input[data-role='readonly-demo']" readonly />
+        </div>
+        <div>
+          <h3>Combinator &amp; Pseudo Selectors</h3>
+          <ul class="selector-list" style="list-style:none; padding:0; margin:0; display:grid; gap:0.35rem;">
+            <li>Child combinator (<code>.selector-list &gt; li</code>) + <code>:nth-child(odd)</code></li>
+            <li>Pseudo-element prefix added with <code>li::before</code></li>
+            <li>Hover state uses <code>:hover</code> transition</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sp-card">
+      <h2>3. Interactive CSS Specificity Calculator</h2>
+      <p>Enter any CSS selector (e.g., <code>#nav .item &gt; a:hover</code>) to compute its <code>(ID, Class/Attr/Pseudo-class, Element/Pseudo-element)</code> tuple:</p>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <input id="spec-input" class="sp-input" style="flex:1; min-width:240px;" value="#header nav.main-nav > a.active:hover::after" />
+        <button id="spec-btn" type="button" class="sp-btn sp-btn-primary">Calculate Specificity</button>
+      </div>
+      <div id="spec-output" class="sp-output"></div>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    function calcSpecificity(sel) {
+      const ids = (sel.match(/#[a-zA-Z_-][\w-]*/g) || []).length;
+      const classes = (sel.match(/\.[a-zA-Z_-][\w-]*/g) || []).length;
+      const attrs = (sel.match(/\[[^\]]+\]/g) || []).length;
+      const pseudoElem = (sel.match(/::[a-zA-Z-]+/g) || []).length;
+      const pseudoClass = (sel.replace(/::[a-zA-Z-]+/g, "").match(/:[a-zA-Z-]+(\([^)]*\))?/g) || []).length;
+      const cleaned = sel
+        .replace(/#[a-zA-Z_-][\w-]*/g, " ")
+        .replace(/\.[a-zA-Z_-][\w-]*/g, " ")
+        .replace(/\[[^\]]+\]/g, " ")
+        .replace(/::?[a-zA-Z-]+(\([^)]*\))?/g, " ")
+        .replace(/[>+~*]/g, " ");
+      const elems = cleaned.trim() ? cleaned.trim().split(/\s+/).length : 0;
+      const a = ids, b = classes + attrs + pseudoClass, c = elems + pseudoElem;
+      return { a, b, c, score: a * 100 + b * 10 + c };
+    }
+
+    function updateSpec() {
+      const val = document.getElementById("spec-input").value;
+      const r = calcSpecificity(val);
+      document.getElementById("spec-output").textContent =
+        `Selector: ${val}\nSpecificity Tuple (ID, Class/Attr/Pseudo-Class, Element/Pseudo-Element): (${r.a}, ${r.b}, ${r.c})\nRelative Weight: ${r.score}`;
+    }
+    document.getElementById("spec-btn").addEventListener("click", updateSpec);
+    document.getElementById("spec-input").addEventListener("input", updateSpec);
+    updateSpec();
+  </script>
+</body>
+</html>

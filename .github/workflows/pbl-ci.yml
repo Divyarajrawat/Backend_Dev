@@ -1,0 +1,37 @@
+name: PBL FastAPI CI
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'PBL/**'
+      - 'ASSIGNMENTS/Assignment1-Persistent-Notes/**'
+      - '.github/workflows/pbl-ci.yml'
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PBL & Assignment 1 dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r PBL/requirements.txt
+
+      - name: Run PBL Pytest Suite
+        run: pytest PBL/automationTesting.py -v
+
+      - name: Run Assignment 1 Notes Pytest Suite
+        run: pytest ASSIGNMENTS/Assignment1-Persistent-Notes/test_notes.py -v
+
+      - name: Build PBL Docker Image
+        run: docker build -t upes-student-management-pbl:ci ./PBL

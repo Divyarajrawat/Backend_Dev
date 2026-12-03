@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 05: JavaScript Arrays, Objects & Functions | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 05</span>
+      <h1>JavaScript Arrays, Objects &amp; Functions</h1>
+      <p>Interactive workbench showcasing higher-order array methods (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>sort</code>), object destructuring &amp; spread, closures, and a live Library Inventory Manager.</p>
+      <div class="sp-tags"><span>JavaScript ES6+</span><span>Arrays</span><span>Objects</span><span>Closures</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive Library Catalog (Arrays + Objects + Functions)</h2>
+      <form id="book-form" class="sp-grid-2" style="margin-bottom:1rem;">
+        <input id="book-title" class="sp-input" placeholder="Book title (e.g., Designing Data-Intensive Apps)" required />
+        <input id="book-author" class="sp-input" placeholder="Author (e.g., Martin Kleppmann)" required />
+        <select id="book-cat" class="sp-select">
+          <option value="Databases">Databases</option>
+          <option value="APIs">APIs &amp; Microservices</option>
+          <option value="DevOps">Docker &amp; DevOps</option>
+        </select>
+        <button class="sp-btn sp-btn-primary" type="submit">Add Book to Array</button>
+      </form>
+
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+        <button class="sp-btn" type="button" data-op="all">Show All (<code>map</code>)</button>
+        <button class="sp-btn" type="button" data-op="available">Available Only (<code>filter</code>)</button>
+        <button class="sp-btn" type="button" data-op="stats">Category Count (<code>reduce</code>)</button>
+        <button class="sp-btn" type="button" data-op="sort">Sort by Title (<code>sort</code>)</button>
+      </div>
+
+      <table class="sp-table">
+        <thead><tr><th>ID</th><th>Title</th><th>Author</th><th>Category</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="book-tbody"></tbody>
+      </table>
+      <div id="pipeline-out" class="sp-output" style="margin-top:0.85rem;">Click any array operation above to inspect transformed output.</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. Closures, Destructuring &amp; Higher-Order Functions Demo</h2>
+      <div class="sp-grid-2">
+        <div>
+          <h3>Closure Counter Factory</h3>
+          <p><code>createCounter(step)</code> preserves private state via lexical closure.</p>
+          <div style="display:flex; gap:0.5rem; align-items:center;">
+            <button class="sp-btn sp-btn-primary" id="closure-inc" type="button">Increment (+2)</button>
+            <span id="closure-val" class="sp-badge" style="margin:0;">Count: 0</span>
+          </div>
+        </div>
+        <div>
+          <h3>Object Destructuring &amp; Rest/Spread</h3>
+          <pre class="sp-pre">const student = { name: "Aarav", sap: 59001, scores: [88, 92, 95] };
+const { name, ...meta } = student;
+const avg = scores.reduce((a, b) => a + b, 0) / scores.length;</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "todo/base.html" %}
+{% block content %}
+<form method="post" style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+  {% csrf_token %}
+  {{ form.title }}
+  {{ form.priority }}
+  <button type="submit">Add Task</button>
+</form>
+
+<p>
+  Filter:
+  <a href="?status=all">All</a> |
+  <a href="?status=open">Open</a> |
+  <a href="?status=done">Completed</a>
+</p>
+
+{% for task in tasks %}
+  <div class="row">
+    <span class="{% if task.completed %}done{% endif %}">
+      <strong>{{ task.title }}</strong> [{{ task.get_priority_display }}]
+    </span>
+    <div style="display:flex;gap:0.4rem;">
+      <form method="post" action="{% url 'todo:toggle_task' task.pk %}">{% csrf_token %}<button type="submit">Toggle</button></form>
+      <form method="post" action="{% url 'todo:delete_task' task.pk %}">{% csrf_token %}<button type="submit">Delete</button></form>
+    </div>
+  </div>
+{% empty %}
+  <p>No tasks yet. Add one above!</p>
+{% endfor %}
+{% endblock %}

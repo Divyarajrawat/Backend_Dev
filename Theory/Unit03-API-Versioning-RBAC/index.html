@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 03: API Versioning & RBAC | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">THEORY UNIT 03</span>
+      <h1>REST API Versioning &amp; Role-Based Access Control (RBAC)</h1>
+      <p>Evolving APIs safely across <code>/api/v1</code> and <code>/api/v2</code> with Deprecation headers while enforcing least-privilege RBAC middleware.</p>
+      <div class="sp-tags"><span>API Versioning</span><span>RBAC</span><span>Express Middleware</span><span>403 Forbidden</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive RBAC &amp; Version Simulator</h2>
+      <div class="sp-grid-2" style="margin-bottom:0.85rem;">
+        <div>
+          <label for="rbac-role">Active Role (<code>X-User-Role</code>)</label>
+          <select id="rbac-role" class="sp-select">
+            <option value="student">student (grades:read)</option>
+            <option value="faculty">faculty (grades:read, grades:write)</option>
+            <option value="admin">admin (all permissions)</option>
+          </select>
+        </div>
+        <div>
+          <label for="rbac-ep">Endpoint &amp; API Version</label>
+          <select id="rbac-ep" class="sp-select">
+            <option value="v1_get">GET /api/v1/grades (grades:read)</option>
+            <option value="v2_get">GET /api/v2/grades (grades:read)</option>
+            <option value="v2_post">POST /api/v2/grades (grades:write)</option>
+            <option value="v2_del">DELETE /api/v2/users/12 (users:manage)</option>
+          </select>
+        </div>
+      </div>
+      <button id="rbac-run" type="button" class="sp-btn sp-btn-primary">Execute Request</button>
+      <div id="rbac-out" class="sp-output" style="margin-top:0.85rem;">Select a role and endpoint, then click Execute Request.</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. How to Run Express Server</h2>
+      <pre class="sp-pre">cd Theory/Unit03-API-Versioning-RBAC
+npm install && npm start
+curl -H "X-User-Role: student" http://localhost:4003/api/v2/grades
+curl -X POST -H "X-User-Role: student" http://localhost:4003/api/v2/grades   # -> 403 Forbidden</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const PERMS = {
+      student: ["grades:read"],
+      faculty: ["grades:read", "grades:write"],
+      admin: ["grades:read", "grades:write", "users:manage"]
+    };
+    const ROUTES = {
+      v1_get: { perm: "grades:read", status: 200, headers: { Deprecation: "true" }, body: { version: "v1", student: "Aarav", grade: "A+" } },
+      v2_get: { perm: "grades:read", status: 200, headers: {}, body: { apiVersion: "2.0", data: [{ sapId: "5900101", course: "CSFS3008", grade: "A+" }] } },
+      v2_post: { perm: "grades:write", status: 201, headers: {}, body: { apiVersion: "2.0", message: "Grade updated" } },
+      v2_del: { perm: "users:manage", status: 200, headers: {}, body: { apiVersion: "2.0", deletedUserId: "12" } }
+    };
+    document.getElementById("rbac-run").addEventListener("click", () => {
+      const role = document.getElementById("rbac-role").value;
+      const route = ROUTES[document.getElementById("rbac-ep").value];
+      const allowed = PERMS[role].includes(route.perm);
+      const out = document.getElementById("rbac-out");
+      if (!allowed) {
+        out.textContent = `HTTP 403 Forbidden\n` + JSON.stringify({ error: "Forbidden", role, requiredPermission: route.perm }, null, 2);
+      } else {
+        out.textContent = `HTTP ${route.status} OK\nHeaders: ${JSON.stringify(route.headers)}\n\n` + JSON.stringify(route.body, null, 2);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" /><title>6-Operation Calculator | EJS</title></head>
+<body style="font-family:system-ui,sans-serif;max-width:860px;margin:0 auto;padding:1.5rem;">
+  <%- include("partials/header") %>
+  <h1>Server-Side 6-Operation Calculator</h1>
+  <form method="POST" action="/calculator" style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+    <input type="number" step="any" name="a" value="<%= inputs.a %>" required placeholder="Operand A" />
+    <select name="op">
+      <option value="add" <%= inputs.op==='add'?'selected':'' %>>+</option>
+      <option value="sub" <%= inputs.op==='sub'?'selected':'' %>>-</option>
+      <option value="mul" <%= inputs.op==='mul'?'selected':'' %>>*</option>
+      <option value="div" <%= inputs.op==='div'?'selected':'' %>>/</option>
+      <option value="mod" <%= inputs.op==='mod'?'selected':'' %>>%</option>
+      <option value="pow" <%= inputs.op==='pow'?'selected':'' %>>^</option>
+    </select>
+    <input type="number" step="any" name="b" value="<%= inputs.b %>" required placeholder="Operand B" />
+    <button type="submit">Compute on Server</button>
+  </form>
+  <% if (error) { %><p style="color:#dc2626;">Error: <%= error %></p><% } %>
+  <% if (result !== null) { %><p style="color:#059669;font-weight:700;">Server Result: <%= result %></p><% } %>
+</body>
+</html>

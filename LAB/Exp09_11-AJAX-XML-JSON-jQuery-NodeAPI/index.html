@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 09–11: AJAX, XML, JSON, jQuery & Node API | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 09–11</span>
+      <h1>AJAX, XML, JSON, jQuery &amp; Node.js API</h1>
+      <p>Load structured XML via <code>XMLHttpRequest</code> + <code>DOMParser</code>, fetch JSON asynchronously, run jQuery DOM/AJAX manipulations, and test the companion Express REST API.</p>
+      <div class="sp-tags"><span>AJAX</span><span>XML</span><span>JSON</span><span>jQuery</span><span>Node.js API</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <div class="sp-grid-2">
+      <section class="sp-card">
+        <h2>1. AJAX with XML (<code>XMLHttpRequest</code>)</h2>
+        <p>Loads <code>data/students.xml</code> asynchronously and parses XML tags into an HTML table.</p>
+        <button id="load-xml-btn" class="sp-btn sp-btn-primary" type="button">Load Students XML</button>
+        <div id="xml-output" style="margin-top:0.85rem;"></div>
+      </section>
+
+      <section class="sp-card">
+        <h2>2. AJAX with JSON (<code>fetch</code> &amp; jQuery)</h2>
+        <p>Loads <code>data/courses.json</code> via native Fetch or jQuery <code>$.getJSON()</code>.</p>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="load-json-btn" class="sp-btn sp-btn-primary" type="button">Fetch JSON</button>
+          <button id="jquery-btn" class="sp-btn" type="button">Load via jQuery</button>
+        </div>
+        <div id="json-output" class="sp-output" style="margin-top:0.85rem;">Click a button to load JSON data.</div>
+      </section>
+    </div>
+
+    <section class="sp-card">
+      <h2>3. Node.js Express API Client (<code>POST /api/feedback</code>)</h2>
+      <form id="api-form" class="sp-grid-2">
+        <input id="fb-name" class="sp-input" placeholder="Your Name" required />
+        <input id="fb-msg" class="sp-input" placeholder="API test message..." required />
+        <button class="sp-btn sp-btn-primary" type="submit" style="grid-column:1/-1; width:fit-content;">Send POST to Node API (http://localhost:3009)</button>
+      </form>
+      <div id="api-output" class="sp-output" style="margin-top:0.85rem;">Start server with `npm start` in this folder to test live HTTP requests (simulated preview shown if offline).</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>How to Run Node API Server</h2>
+      <pre class="sp-pre">cd LAB/Exp09_11-AJAX-XML-JSON-jQuery-NodeAPI
+npm install
+npm start
+# Open http://localhost:3009/index.html</pre>
+    </section>
+  </main>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../../assets/subpage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

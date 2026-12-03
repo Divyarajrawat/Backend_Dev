@@ -1,0 +1,8 @@
+.notes-list { display: grid; gap: 0.65rem; max-height: 420px; overflow-y: auto; }
+.note-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.85rem;
+  background: var(--surface-alt);
+}
+.note-card.pinned { border-color: var(--primary); }

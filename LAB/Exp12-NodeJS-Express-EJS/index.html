@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 12: Node.js, Express & EJS | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 12</span>
+      <h1>Node.js, Express.js &amp; EJS Templating</h1>
+      <p>Server-side rendering using Express routes, query/route parameters, URL-encoded POST form handling, EJS partials, and a 6-operation server calculator.</p>
+      <div class="sp-tags"><span>Node.js</span><span>Express.js</span><span>EJS</span><span>SSR</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive Express Calculator &amp; EJS Preview</h2>
+      <p>Try the 6-operation calculator logic (mirrors <code>POST /calculator</code> in <code>server.js</code>) and inspect how EJS renders the result server-side:</p>
+      <form id="calc-sim" style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <input id="op-a" type="number" step="any" class="sp-input" style="max-width:140px;" value="12" required />
+        <select id="op-fn" class="sp-select" style="max-width:110px;">
+          <option value="add">+ (Add)</option>
+          <option value="sub">- (Sub)</option>
+          <option value="mul">* (Mul)</option>
+          <option value="div">/ (Div)</option>
+          <option value="mod">% (Mod)</option>
+          <option value="pow">^ (Pow)</option>
+        </select>
+        <input id="op-b" type="number" step="any" class="sp-input" style="max-width:140px;" value="4" required />
+        <button class="sp-btn sp-btn-primary" type="submit">Run Route Logic</button>
+      </form>
+      <div id="calc-out" class="sp-output">Result will appear here.</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. Express Route Map &amp; Run Instructions</h2>
+      <table class="sp-table">
+        <thead><tr><th>Method &amp; Path</th><th>EJS View / Response</th><th>Concept</th></tr></thead>
+        <tbody>
+          <tr><td><code>GET /?name=...</code></td><td><code>views/index.ejs</code></td><td>Query string interpolation &amp; partials</td></tr>
+          <tr><td><code>GET /students?q=...</code></td><td><code>views/students.ejs</code></td><td>Server-side loop &amp; filtering</td></tr>
+          <tr><td><code>GET /students/:id</code></td><td>JSON response</td><td>Dynamic route parameter (<code>req.params.id</code>)</td></tr>
+          <tr><td><code>POST /calculator</code></td><td><code>views/calculator.ejs</code></td><td><code>express.urlencoded</code> form parsing</td></tr>
+        </tbody>
+      </table>
+      <h3>How to Run Node.js Server</h3>
+      <pre class="sp-pre">cd LAB/Exp12-NodeJS-Express-EJS
+npm install
+npm start
+# Visit http://localhost:3012</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    document.getElementById("calc-sim").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const a = parseFloat(document.getElementById("op-a").value);
+      const b = parseFloat(document.getElementById("op-b").value);
+      const op = document.getElementById("op-fn").value;
+      let res;
+      if ((op === "div" || op === "mod") && b === 0) res = "Error: Cannot divide/modulo by zero";
+      else res = { add: a + b, sub: a - b, mul: a * b, div: a / b, mod: a % b, pow: Math.pow(a, b) }[op];
+      document.getElementById("calc-out").textContent =
+        `POST /calculator { a: ${a}, op: "${op}", b: ${b} }\n-> Rendered EJS Output: ${res}`;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 02: SQL Schema, 3NF Normalization & Indexing | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">THEORY UNIT 02</span>
+      <h1>SQL Schema, 3NF Normalization &amp; B-Tree Indexing</h1>
+      <p>Decomposing unnormalized tables through 1NF &rarr; 2NF &rarr; 3NF to eliminate insertion/update/deletion anomalies, paired with B-Tree index query plan benchmarks.</p>
+      <div class="sp-tags"><span>SQL</span><span>3NF</span><span>B-Tree Index</span><span>EXPLAIN PLAN</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Interactive Normalization Stepper (1NF &rarr; 2NF &rarr; 3NF)</h2>
+      <div class="sp-tabs">
+        <button class="sp-tab active" type="button" data-nf="0nf">Unnormalized (0NF)</button>
+        <button class="sp-tab" type="button" data-nf="1nf">1NF (Atomic Values)</button>
+        <button class="sp-tab" type="button" data-nf="2nf">2NF (No Partial Dependencies)</button>
+        <button class="sp-tab" type="button" data-nf="3nf">3NF (No Transitive Dependencies)</button>
+      </div>
+      <div id="nf-out" class="sp-output"></div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. Python SQLite B-Tree Index Benchmark</h2>
+      <p>Run <code>python demo_sqlite.py</code> to compare 50,000-row <code>SCAN TABLE</code> vs <code>SEARCH TABLE USING INDEX idx_sap</code>.</p>
+      <pre class="sp-pre">cd Theory/Unit02-SQL-3NF-Indexing
+python demo_sqlite.py</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const stages = {
+      "0nf": "0NF Problem: course_codes = 'CSFS3008,CSFS3012' (multi-valued) and dept_hod depends on dept_name.\nAnomalies: Cannot add a new department without enrolling a student.",
+      "1nf": "1NF Fix: Split multi-valued course_codes into one row per (student_id, course_code). Every cell is atomic.",
+      "2nf": "2NF Fix: With composite key (student_id, course_id), move student_name -> students(student_id) and title -> courses(course_id) so non-key attributes depend on the WHOLE key.",
+      "3nf": "3NF Fix: Extract dept_hod into departments(dept_id, dept_name, dept_hod) so no non-key column depends transitively on another non-key column."
+    };
+    const out = document.getElementById("nf-out");
+    out.textContent = stages["0nf"];
+    document.querySelectorAll("[data-nf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-nf]").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        out.textContent = stages[btn.dataset.nf];
+      });
+    });
+  </script>
+</body>
+</html>

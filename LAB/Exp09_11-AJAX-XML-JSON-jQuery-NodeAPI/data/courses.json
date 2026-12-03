@@ -1,0 +1,5 @@
+[
+  { "code": "CSFS3008", "title": "Backend Development", "credits": 4, "stack": "Node.js / FastAPI" },
+  { "code": "CSFS3012", "title": "Distributed Databases", "credits": 3, "stack": "PostgreSQL / MongoDB" },
+  { "code": "CSFS3015", "title": "Cloud Native DevOps", "credits": 3, "stack": "Docker / GitHub Actions" }
+]

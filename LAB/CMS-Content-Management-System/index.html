@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CMS: Content Management System | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB CAPSTONE: CMS</span>
+      <h1>Content Management System (CMS)</h1>
+      <p>Create, edit, publish/unpublish, filter, and delete articles with an Express + EJS JSON-persisted backend and an interactive browser editorial studio.</p>
+      <div class="sp-tags"><span>Node.js</span><span>Express.js</span><span>EJS</span><span>CRUD API</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <div class="sp-grid-2">
+      <section class="sp-card">
+        <h2>1. Editorial Publisher</h2>
+        <form id="cms-form" style="display:grid; gap:0.65rem;">
+          <input id="cms-title" class="sp-input" placeholder="Article Headline" required />
+          <div style="display:flex; gap:0.5rem;">
+            <select id="cms-cat" class="sp-select">
+              <option value="Architecture">Architecture</option>
+              <option value="Databases">Databases</option>
+              <option value="DevOps">DevOps</option>
+            </select>
+            <select id="cms-status" class="sp-select">
+              <option value="Published">Published</option>
+              <option value="Draft">Draft</option>
+            </select>
+          </div>
+          <textarea id="cms-body" class="sp-textarea" rows="4" placeholder="Write article content..." required></textarea>
+          <button class="sp-btn sp-btn-primary" type="submit">Save Article</button>
+        </form>
+      </section>
+
+      <section class="sp-card">
+        <h2>2. Published &amp; Draft Articles</h2>
+        <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+          <select id="cms-filter" class="sp-select">
+            <option value="all">All Statuses</option>
+            <option value="Published">Published Only</option>
+            <option value="Draft">Drafts Only</option>
+          </select>
+        </div>
+        <div id="cms-feed" style="display:grid; gap:0.65rem;"></div>
+      </section>
+    </div>
+
+    <section class="sp-card">
+      <h2>3. How to Run Express + EJS CMS Backend</h2>
+      <pre class="sp-pre">cd LAB/CMS-Content-Management-System
+npm install
+npm start
+# Open http://localhost:3016</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    const KEY = "upes_cms_posts";
+    let posts = JSON.parse(localStorage.getItem(KEY) || "null") || [
+      { id: 1, title: "Designing RESTful APIs with Express & FastAPI", category: "Architecture", status: "Published", body: "Use resource nouns, consistent HTTP status codes, and schema validation." },
+      { id: 2, title: "Understanding B-Tree & GIN Indexes", category: "Databases", status: "Draft", body: "B-Tree accelerates equality lookups while GIN indexes JSONB keys." }
+    ];
+
+    const feed = document.getElementById("cms-feed");
+    const filterEl = document.getElementById("cms-filter");
+
+    function render() {
+      localStorage.setItem(KEY, JSON.stringify(posts));
+      const f = filterEl.value;
+      const list = f === "all" ? posts : posts.filter(p => p.status === f);
+      feed.innerHTML = list.map(p => `
+        <article style="border:1px solid var(--border);border-radius:10px;padding:0.85rem;background:var(--surface-alt);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+            <span class="sp-badge" style="margin:0;">${p.category} &middot; ${p.status}</span>
+            <div style="display:flex;gap:0.35rem;">
+              <button class="sp-btn" onclick="window.__cmsToggle(${p.id})">${p.status === 'Published' ? 'Unpublish' : 'Publish'}</button>
+              <button class="sp-btn" onclick="window.__cmsDel(${p.id})">Delete</button>
+            </div>
+          </div>
+          <h3 style="margin:0.25rem 0;">${p.title}</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--muted);">${p.body}</p>
+        </article>`).join("") || "<p>No articles match the selected filter.</p>";
+    }
+
+    window.__cmsToggle = (id) => {
+      posts = posts.map(p => p.id === id ? { ...p, status: p.status === "Published" ? "Draft" : "Published" } : p);
+      render();
+    };
+    window.__cmsDel = (id) => {
+      posts = posts.filter(p => p.id !== id);
+      render();
+    };
+
+    document.getElementById("cms-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const post = {
+        id: Date.now(),
+        title: document.getElementById("cms-title").value.trim(),
+        category: document.getElementById("cms-cat").value,
+        status: document.getElementById("cms-status").value,
+        body: document.getElementById("cms-body").value.trim()
+      };
+      posts.unshift(post);
+      e.target.reset();
+      render();
+    });
+
+    filterEl.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

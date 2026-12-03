@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "title": "Designing RESTful APIs with Express & FastAPI",
+    "category": "Architecture",
+    "status": "Published",
+    "author": "Faculty Editorial",
+    "body": "Use resource nouns, consistent HTTP status codes, and schema validation at the API boundary.",
+    "updatedAt": "2026-08-20T10:00:00Z"
+  },
+  {
+    "id": 2,
+    "title": "Understanding B-Tree and GIN Indexes in PostgreSQL",
+    "category": "Databases",
+    "status": "Draft",
+    "author": "Student Contributor",
+    "body": "B-Tree accelerates equality and range lookups while GIN powers JSONB containment queries.",
+    "updatedAt": "2026-09-02T14:30:00Z"
+  }
+]

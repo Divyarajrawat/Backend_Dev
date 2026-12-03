@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 07: Serverless FaaS & Performance Profiling | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">THEORY UNIT 07</span>
+      <h1>Serverless (FaaS) &amp; Performance Profiling</h1>
+      <p>Event-driven Lambda handler lifecycle (cold-start initialization vs warm container reuse) and Python <code>cProfile</code> algorithmic optimization.</p>
+      <div class="sp-tags"><span>Serverless FaaS</span><span>Cold Start</span><span>cProfile</span><span>Optimization</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <section class="sp-card">
+      <h2>1. Cold Start vs Warm Invocation &amp; Browser Micro-Benchmark</h2>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
+        <button id="invoke-faas" class="sp-btn sp-btn-primary" type="button">Invoke FaaS Handler</button>
+        <button id="reset-faas" class="sp-btn" type="button">Simulate Container Recycle (Cold)</button>
+        <button id="run-bench" class="sp-btn" type="button">Run Array vs Set JS Benchmark</button>
+      </div>
+      <div id="u7-out" class="sp-output">Click "Invoke FaaS Handler" to observe first cold-start latency vs warm reuse.</div>
+    </section>
+
+    <section class="sp-card">
+      <h2>2. How to Run Python FaaS &amp; cProfile Scripts</h2>
+      <pre class="sp-pre">cd Theory/Unit07-Serverless-FaaS-Profiling
+python handler.py
+python profiler.py</pre>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script>
+    let cold = true;
+    const out = document.getElementById("u7-out");
+    document.getElementById("invoke-faas").addEventListener("click", async () => {
+      const t0 = performance.now();
+      const wasCold = cold;
+      if (cold) { await new Promise(r => setTimeout(r, 90)); cold = false; }
+      const ms = (performance.now() - t0).toFixed(2);
+      out.textContent = JSON.stringify({
+        statusCode: 200,
+        invocation: wasCold ? "COLD_START (runtime initialized)" : "WARM_CONTAINER (reused)",
+        durationMs: Number(ms)
+      }, null, 2);
+    });
+    document.getElementById("reset-faas").addEventListener("click", () => {
+      cold = true;
+      out.textContent = "Container recycled. Next invocation will trigger a cold start.";
+    });
+    document.getElementById("run-bench").addEventListener("click", () => {
+      const arr = Array.from({ length: 15000 }, (_, i) => i);
+      const set = new Set(arr);
+      const targets = Array.from({ length: 2000 }, (_, i) => i + 12000);
+      const t0 = performance.now();
+      targets.filter(x => arr.includes(x));
+      const slow = performance.now() - t0;
+      const t1 = performance.now();
+      targets.filter(x => set.has(x));
+      const fast = performance.now() - t1;
+      out.textContent = `O(N*M) Array.includes: ${slow.toFixed(3)} ms\nO(M) Set.has: ${fast.toFixed(3)} ms\nSpeedup: ${(slow / Math.max(fast, 0.001)).toFixed(1)}x`;
+    });
+  </script>
+</body>
+</html>

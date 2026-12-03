@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exp 03: Responsive Web Design | Backend Development – UPES 2026</title>
+  <link rel="stylesheet" href="../../assets/subpage.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="sp-topbar">
+    <div class="sp-container sp-topbar-inner">
+      <a class="sp-back" href="../../index.html">&larr; Back to Academic Portal</a>
+      <div class="sp-actions">
+        <span class="sp-badge" id="bp-indicator" style="margin:0;">Viewport: --</span>
+        <button class="sp-btn" id="sp-theme-toggle" type="button">Toggle Theme</button>
+        <a class="sp-btn sp-btn-primary" href="README.md">README.md</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="sp-hero">
+    <div class="sp-container">
+      <span class="sp-badge">LAB EXPERIMENT 03</span>
+      <h1>Responsive Web Design (Pure HTML5 &amp; CSS3)</h1>
+      <p>Framework-free responsive engineering using Flexbox navigation, CSS Grid <code>auto-fit</code> cards, fluid <code>clamp()</code> typography, and adaptive media queries across Mobile, Tablet, and Desktop.</p>
+      <div class="sp-tags"><span>HTML5</span><span>CSS3</span><span>Flexbox</span><span>CSS Grid</span><span>Media Queries</span></div>
+    </div>
+  </section>
+
+  <main class="sp-container sp-main">
+    <!-- Responsive Flexbox Navigation Demo -->
+    <section class="sp-card">
+      <h2>1. Adaptive Flexbox Navbar</h2>
+      <div class="rwd-navbar">
+        <div class="rwd-brand">UPES CloudPortal</div>
+        <button class="rwd-toggle" id="rwd-toggle" type="button" aria-label="Toggle sample navbar">&#9776; Menu</button>
+        <ul class="rwd-links" id="rwd-links">
+          <li><a href="#grid-demo">Grid Cards</a></li>
+          <li><a href="#fluid-demo">Fluid Typography</a></li>
+          <li><a href="#breakpoints">Breakpoints</a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CSS Grid Cards -->
+    <section class="sp-card" id="grid-demo">
+      <h2>2. CSS Grid Auto-Responsive Card Layout</h2>
+      <p>Resize your browser window (or open DevTools device toolbar) to watch columns adapt smoothly from 4 &rarr; 2 &rarr; 1 without any JavaScript layout math.</p>
+      <div class="rwd-grid">
+        <article class="rwd-tile"><h3>API Gateway</h3><p>Routes client traffic across backend microservices with rate limiting.</p></article>
+        <article class="rwd-tile"><h3>Auth Service</h3><p>Issues stateless JWT access tokens and manages refresh rotation.</p></article>
+        <article class="rwd-tile"><h3>Cache Layer</h3><p>Reduces primary database load using TTL key-value memory caching.</p></article>
+        <article class="rwd-tile"><h3>Worker Queue</h3><p>Processes email notifications and PDF exports asynchronously.</p></article>
+      </div>
+    </section>
+
+    <!-- Fluid Typography & Breakpoint Table -->
+    <section class="sp-card" id="fluid-demo">
+      <h2>3. Fluid <code>clamp()</code> Typography &amp; Media Queries</h2>
+      <div class="fluid-banner">
+        <p class="fluid-title">Fluid Headline Using <code>clamp(1.25rem, 3vw, 2.4rem)</code></p>
+        <p style="margin:0;color:var(--muted);">Scales continuously between mobile and desktop viewports.</p>
+      </div>
+      <h3 id="breakpoints">Active Breakpoint Matrix</h3>
+      <table class="sp-table">
+        <thead><tr><th>Breakpoint</th><th>Target Device</th><th>Layout Behavior</th></tr></thead>
+        <tbody>
+          <tr><td><code>&gt; 1024px</code></td><td>Desktop</td><td>4-column grid, horizontal inline nav</td></tr>
+          <tr><td><code>641px – 1024px</code></td><td>Tablet</td><td>2-column grid, compact spacing</td></tr>
+          <tr><td><code>&le; 640px</code></td><td>Mobile</td><td>1-column stack, collapsible hamburger menu</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="../../assets/subpage.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

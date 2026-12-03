@@ -1,0 +1,12 @@
+{
+  "liveServer.settings.port": 5500,
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true
+  },
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": [
+    "PBL/automationTesting.py",
+    "ASSIGNMENTS/Assignment1-Persistent-Notes/test_notes.py"
+  ]
+}
