@@ -14,12 +14,9 @@ REPORTS_DIR = Path(__file__).resolve().parent
 
 def parse_config():
     text = (ROOT / "config.js").read_text(encoding="utf-8")
-    # Extract catalog entries cleanly using regex on folder/num/title/summary/readme
     sections = []
     for block_name, label in [
-        ("labs", "Laboratory Experiments (13)"),
-        ("theory", "Theory Implementations (7 Units)"),
-        ("assignments", "Assignments (2)"),
+        ("labs", "Laboratory Experiments (Exp 01–15+ & CMS)"),
     ]:
         m = re.search(rf"{block_name}:\s*\[(.*?)\n  \]", text, re.S)
         items = []
@@ -37,20 +34,6 @@ def parse_config():
                     "folder": get_field("folder"),
                 })
         sections.append((label, items))
-
-    pbl_m = re.search(r"pbl:\s*\{([^{}]+)\}", text, re.S)
-    if pbl_m:
-        obj = pbl_m.group(1)
-        def get_pbl(k):
-            fm = re.search(rf'{k}:\s*"([^"]*)"', obj)
-            return fm.group(1) if fm else ""
-        sections.append(("Capstone PBL Project (1)", [{
-            "num": get_pbl("num"),
-            "title": get_pbl("title"),
-            "summary": get_pbl("summary"),
-            "readme": get_pbl("readme"),
-            "folder": get_pbl("folder"),
-        }]))
     return sections
 
 
@@ -175,7 +158,7 @@ def build_html():
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Final Lab &amp; Theory Report | Backend Development – UPES 2026</title>
+  <title>Final Lab Report (Exp 01–15+ &amp; CMS) | Backend Development – UPES 2026</title>
   <style>
     :root {{
       --ink: #0f172a;
@@ -290,7 +273,7 @@ def build_html():
 </head>
 <body>
   <div class="toolbar">
-    <div><strong>Final Lab &amp; Theory Report</strong> &middot; Backend Development – UPES 2026</div>
+    <div><strong>Final Lab Report (Exp 01–15+ &amp; CMS)</strong> &middot; Backend Development – UPES 2026</div>
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
       <a href="../index.html">&larr; Back to Portal</a>
       <a href="Backend_Development_UPES_2026_Final_Report.pdf" download>Download Pre-built PDF</a>
@@ -301,8 +284,8 @@ def build_html():
   <main class="page-wrap">
     <section class="cover">
       <div class="kicker">University of Petroleum and Energy Studies (UPES) &middot; 2026</div>
-      <h1>Backend Development &mdash; Final Lab &amp; Theory Report</h1>
-      <p style="margin:0;color:var(--muted);">Comprehensive academic record containing all 13 Laboratory Experiments, 7 Theory Units, 2 Assignments, and the FastAPI Student Management PBL Project.</p>
+      <h1>Backend Development &mdash; Final Lab Report</h1>
+      <p style="margin:0;color:var(--muted);">Complete Laboratory Practical Record covering Experiment 01 through Experiment 15+ and Content Management System (CMS).</p>
       <dl class="cover-grid">
         <div><dt>Student Name</dt><dd data-cfg="student.name">Divyaraj Rawat</dd></div>
         <div><dt>SAP ID</dt><dd data-cfg="student.sapId">590015172</dd></div>
@@ -311,7 +294,7 @@ def build_html():
         <div><dt>Instructor</dt><dd data-cfg="instructor">Dr. Prateek Raj Gautam</dd></div>
         <div><dt>GitHub Repository</dt><dd data-cfg="github.repoUrl">https://github.com/Divyarajrawat/Backend_Dev</dd></div>
         <div><dt>University &amp; Year</dt><dd><span data-cfg="university">UPES</span> &middot; <span data-cfg="academicYear">2026</span></dd></div>
-        <div><dt>Total Modules Documented</dt><dd>23 (13 Labs + 7 Theory + 2 Assignments + 1 PBL)</dd></div>
+        <div><dt>Total Experiments Documented</dt><dd>13 (Exp 01 to Exp 15+ &amp; CMS)</dd></div>
       </dl>
     </section>
 

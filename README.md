@@ -1,8 +1,14 @@
 # Backend Development – UPES 2026
 
-Complete academic project portfolio for **Backend Development (UPES 2026)**, featuring an interactive web portal (`index.html`), **13 Lab Experiments**, **7 Theory Implementations**, **2 Assignments**, a containerized **FastAPI Student Management PBL Project**, a unified **Express.js Backend Gateway**, documentation, and GitHub Actions CI/CD workflows.
+**Student:** Divyaraj Rawat (`590015172`) · **Program:** BTech CSE Core · **Instructor:** Dr. Prateek Raj Gautam
 
-> **Personal Details Configuration:** Edit [`config.js`](config.js) to replace placeholder student details (Name, SAP ID, Roll Number, Course Code, Instructor) across the entire website. See [`DOCS/STUDENT_CONFIG.md`](DOCS/STUDENT_CONFIG.md).
+- **Final Lab Report (PDF, Exp 01–15+ & CMS):** [`reports/Backend_Development_UPES_2026_Final_Report.pdf`](reports/Backend_Development_UPES_2026_Final_Report.pdf)
+- **Final Lab Report (Web / Printable HTML):** [`reports/final-report.html`](reports/final-report.html)
+- **Interactive Portal:** [`index.html`](index.html)
+
+Complete academic project portfolio for **Backend Development (UPES 2026)**, featuring an interactive web portal (`index.html`), **13 Lab Experiments (Exp 01–15+ & CMS)**, **7 Theory Implementations**, **2 Assignments**, a containerized **FastAPI Student Management PBL Project**, a unified **Express.js Backend Gateway**, documentation, and GitHub Actions CI/CD workflows.
+
+> **Configuration:** Student & course metadata is stored in [`config.js`](config.js). See [`DOCS/STUDENT_CONFIG.md`](DOCS/STUDENT_CONFIG.md).
 
 ---
 
