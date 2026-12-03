@@ -172,7 +172,7 @@
     {
       "label": "Verify All: Run All Python Demos & Pytest Suites",
       "type": "shell",
-      "command": "python -m pytest PBL/automationTesting.py ASSIGNMENTS/Assignment1-Persistent-Notes/test_notes.py -v && python LAB/Exp15-Django-Todo/manage.py test && python Theory/Unit02-SQL-3NF-Indexing/demo_sqlite.py && python Theory/Unit04-ThirdParty-API-TTL-Caching/cache_demo.py && python Theory/Unit06-Microservices-Discovery-Events/services_demo.py && python Theory/Unit07-Serverless-FaaS-Profiling/handler.py && python Theory/Unit07-Serverless-FaaS-Profiling/profiler.py && python ASSIGNMENTS/Assignment2-Postgres-MongoDB-JSONB/benchmark_comparison.py",
+      "command": "python -m pytest PBL/automationTesting.py ASSIGNMENTS/Assignment1-Persistent-Notes/test_notes.py -v && python LAB/Exp15-Django-Todo/manage.py test todo && python Theory/Unit02-SQL-3NF-Indexing/demo_sqlite.py && python Theory/Unit04-ThirdParty-API-TTL-Caching/cache_demo.py && python Theory/Unit06-Microservices-Discovery-Events/services_demo.py && python Theory/Unit07-Serverless-FaaS-Profiling/handler.py && python Theory/Unit07-Serverless-FaaS-Profiling/profiler.py && python ASSIGNMENTS/Assignment2-Postgres-MongoDB-JSONB/benchmark_comparison.py",
       "problemMatcher": []
     }
   ]
