@@ -61,6 +61,14 @@ Complete academic project portfolio for **Backend Development (UPES 2026)**, fea
 
 ---
 
+## Final Lab Report & Live Portal
+- **Final Lab Report (Web / Print):** [`reports/final-report.html`](reports/final-report.html)
+- **Final Lab Report (Downloadable PDF):** [`reports/Backend_Development_UPES_2026_Final_Report.pdf`](reports/Backend_Development_UPES_2026_Final_Report.pdf)
+- **Regenerate PDF Report after editing `config.js`:** `python reports/build_report.py`
+- **GitHub Pages Auto-Deploy Workflow:** [`.github/workflows/pages.yml`](.github/workflows/pages.yml) (enable **Settings -> Pages -> Source: GitHub Actions** on GitHub to publish live at `https://divyarajrawat.github.io/Backend_Dev/`)
+
+---
+
 ## Documentation (`DOCS/`)
 - [`DOCS/STUDENT_CONFIG.md`](DOCS/STUDENT_CONFIG.md)
 - [`DOCS/EXECUTION_GUIDE.md`](DOCS/EXECUTION_GUIDE.md)

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Final Lab &amp; Theory Report | Backend Development – UPES 2026</title>
+  <style>
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #4f46e5;
+      --bg-soft: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      color: var(--ink);
+      background: #f1f5f9;
+      line-height: 1.55;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .toolbar a, .toolbar button {
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .toolbar .primary { background: var(--accent); border-color: var(--accent); }
+    .page-wrap {
+      max-width: 920px;
+      margin: 1.5rem auto;
+      background: #fff;
+      padding: 2.5rem 2.75rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    .cover {
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    }
+    .cover .kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .cover h1 { margin: 0.4rem 0 0.5rem; font-size: 2rem; }
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem 1.25rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    .cover-grid dt { font-size: 0.72rem; text-transform: uppercase; color: var(--muted); }
+    .cover-grid dd { margin: 0.1rem 0 0; font-weight: 700; }
+    .toc-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      break-after: page;
+    }
+    .toc-group h3 { margin: 1rem 0 0.4rem; color: var(--accent); font-size: 1rem; }
+    .toc-group ol { margin: 0; padding-left: 1.35rem; }
+    .toc-group li { margin: 0.25rem 0; font-size: 0.9rem; }
+    .toc-group a { color: var(--ink); text-decoration: none; }
+    .toc-group a:hover { text-decoration: underline; color: var(--accent); }
+    .toc-path { font-family: monospace; font-size: 0.78rem; color: var(--muted); margin-left: 0.4rem; }
+    .report-entry {
+      padding: 1.5rem 0;
+      border-top: 2px solid #e2e8f0;
+      break-inside: avoid-page;
+    }
+    .entry-kicker { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--accent); }
+    .report-entry h2 { margin: 0.25rem 0 0.35rem; font-size: 1.35rem; }
+    .entry-summary { margin: 0 0 0.5rem; color: var(--muted); }
+    .entry-meta { font-size: 0.82rem; margin-bottom: 0.85rem; }
+    code { background: #f1f5f9; padding: 0.1rem 0.32rem; border-radius: 4px; font-family: Consolas, monospace; font-size: 0.88em; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 0.85rem 1rem; border-radius: 8px; overflow-x: auto; font-size: 0.8rem; }
+    pre code { background: none; padding: 0; color: inherit; }
+    table { width: 100%; border-collapse: collapse; margin: 0.75rem 0; font-size: 0.86rem; }
+    th, td { border: 1px solid var(--border); padding: 0.45rem 0.65rem; text-align: left; }
+    th { background: var(--bg-soft); }
+    blockquote { border-left: 3px solid var(--accent); background: #eef2ff; margin: 0.65rem 0; padding: 0.45rem 0.85rem; }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none !important; }
+      .page-wrap { box-shadow: none; margin: 0; padding: 0.5rem; max-width: 100%; }
+      .report-entry { break-before: page; border-top: none; padding-top: 0.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div><strong>Final Lab &amp; Theory Report</strong> &middot; Backend Development – UPES 2026</div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <a href="../index.html">&larr; Back to Portal</a>
+      <a href="Backend_Development_UPES_2026_Final_Report.pdf" download>Download Pre-built PDF</a>
+      <button class="primary" type="button" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+
+  <main class="page-wrap">
+    <section class="cover">
+      <div class="kicker">University of Petroleum and Energy Studies (UPES) &middot; 2026</div>
+      <h1>Backend Development &mdash; Final Lab &amp; Theory Report</h1>
+      <p style="margin:0;color:var(--muted);">Comprehensive academic record containing all 13 Laboratory Experiments, 7 Theory Units, 2 Assignments, and the FastAPI Student Management PBL Project.</p>
+      <dl class="cover-grid">
+        <div><dt>Student Name</dt><dd data-cfg="student.name">[Your Full Name]</dd></div>
+        <div><dt>SAP ID</dt><dd data-cfg="student.sapId">[Your SAP ID]</dd></div>
+        <div><dt>Roll Number</dt><dd data-cfg="student.rollNumber">[Your Roll Number]</dd></div>
+        <div><dt>Batch / Program</dt><dd><span data-cfg="student.batch">[Your Batch]</span> &middot; <span data-cfg="program">[Program]</span></dd></div>
+        <div><dt>Course Code</dt><dd data-cfg="courseCode">[Course Code]</dd></div>
+        <div><dt>Instructor</dt><dd data-cfg="instructor">[Instructor Name]</dd></div>
+        <div><dt>GitHub Repository</dt><dd data-cfg="github.repoUrl">https://github.com/Divyarajrawat/Backend_Dev</dd></div>
+        <div><dt>Total Modules Documented</dt><dd>23 (13 Labs + 7 Theory + 2 Assignments + 1 PBL)</dd></div>
+      </dl>
+    </section>
+
+    <section class="toc-box">
+      <h2 style="margin-top:0;">Table of Contents</h2>
+      <div class="toc-group"><h3>Laboratory Experiments (13)</h3><ol><li><a href="#sec-1"><strong>Exp 01:</strong> HTML5 Elements</a> <span class="toc-path">LAB/Exp01-HTML5-Elements</span></li><li><a href="#sec-2"><strong>Exp 02:</strong> CSS Types and Selectors</a> <span class="toc-path">LAB/Exp02-CSS-Types-Selectors</span></li><li><a href="#sec-3"><strong>Exp 03:</strong> Responsive Web Design</a> <span class="toc-path">LAB/Exp03-Responsive-Web-Design</span></li><li><a href="#sec-4"><strong>Exp 04:</strong> Bootstrap vs Tailwind CSS</a> <span class="toc-path">LAB/Exp04-Bootstrap-vs-Tailwind</span></li><li><a href="#sec-5"><strong>Exp 05:</strong> JavaScript Arrays, Objects and Functions</a> <span class="toc-path">LAB/Exp05-JS-Arrays-Objects-Functions</span></li><li><a href="#sec-6"><strong>Exp 07 &amp; 08:</strong> ES6 Modules, DOM and Events</a> <span class="toc-path">LAB/Exp07_08-ES6-DOM-Events</span></li><li><a href="#sec-7"><strong>Exp 09–11:</strong> AJAX, XML, JSON, jQuery and Node API</a> <span class="toc-path">LAB/Exp09_11-AJAX-XML-JSON-jQuery-NodeAPI</span></li><li><a href="#sec-8"><strong>Exp 12:</strong> Node.js, Express and EJS</a> <span class="toc-path">LAB/Exp12-NodeJS-Express-EJS</span></li><li><a href="#sec-9"><strong>Exp 13A:</strong> MongoDB Authentication</a> <span class="toc-path">LAB/Exp13A-MongoDB-Auth</span></li><li><a href="#sec-10"><strong>Exp 14:</strong> PostgreSQL Relational Database</a> <span class="toc-path">LAB/Exp14-PostgreSQL-Database</span></li><li><a href="#sec-11"><strong>Exp 15:</strong> Django To-Do Application</a> <span class="toc-path">LAB/Exp15-Django-Todo</span></li><li><a href="#sec-12"><strong>Exp 15+:</strong> Real-time Chat using Socket.IO</a> <span class="toc-path">LAB/Exp15Plus-SocketIO-Chat</span></li><li><a href="#sec-13"><strong>CMS:</strong> Content Management System</a> <span class="toc-path">LAB/CMS-Content-Management-System</span></li></ol></div><div class="toc-group"><h3>Theory Implementations (7 Units)</h3><ol><li><a href="#sec-14"><strong>Unit 01:</strong> HTTP, Cookies, Sessions and REST API</a> <span class="toc-path">Theory/Unit01-HTTP-Cookies-Sessions-REST</span></li><li><a href="#sec-15"><strong>Unit 02:</strong> SQL Schema, 3NF Normalization and Indexing</a> <span class="toc-path">Theory/Unit02-SQL-3NF-Indexing</span></li><li><a href="#sec-16"><strong>Unit 03:</strong> REST API Versioning and Role-Based Access Control</a> <span class="toc-path">Theory/Unit03-API-Versioning-RBAC</span></li><li><a href="#sec-17"><strong>Unit 04:</strong> Third-Party API Integration and TTL Caching</a> <span class="toc-path">Theory/Unit04-ThirdParty-API-TTL-Caching</span></li><li><a href="#sec-18"><strong>Unit 05:</strong> Docker, CI/CD Pipeline and Health Monitoring</a> <span class="toc-path">Theory/Unit05-Docker-CICD-Health</span></li><li><a href="#sec-19"><strong>Unit 06:</strong> Microservices Service Discovery and Async Events</a> <span class="toc-path">Theory/Unit06-Microservices-Discovery-Events</span></li><li><a href="#sec-20"><strong>Unit 07:</strong> Serverless Functions as a Service and Performance Profiling</a> <span class="toc-path">Theory/Unit07-Serverless-FaaS-Profiling</span></li></ol></div><div class="toc-group"><h3>Assignments (2)</h3><ol><li><a href="#sec-21"><strong>Assignment 1:</strong> Persistent Notes Application</a> <span class="toc-path">ASSIGNMENTS/Assignment1-Persistent-Notes</span></li><li><a href="#sec-22"><strong>Assignment 2:</strong> PostgreSQL JSONB vs MongoDB Comparison</a> <span class="toc-path">ASSIGNMENTS/Assignment2-Postgres-MongoDB-JSONB</span></li></ol></div><div class="toc-group"><h3>Capstone PBL Project (1)</h3><ol><li><a href="#sec-23"><strong>PBL Project:</strong> Student Management REST API</a> <span class="toc-path">PBL</span></li></ol></div>
+    </section>
+
+    
+                <section class="report-entry" id="sec-1">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 01</div>
+                  <h2>Exp 01: HTML5 Elements</h2>
+                  <p class="entry-summary">Semantic document structure, interactive forms, SVG/Canvas graphics, multimedia, dialog, meter/progress, and accessibility landmarks.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp01-HTML5-Elements</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 01: HTML5 Elements</h2>
+<h3>Objective</h3>
+<p>Create a web page showcasing semantic HTML5 layout landmarks, rich input controls, native interactive widgets (<code>&lt;dialog&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code>), and graphics (<code>&lt;canvas&gt;</code> and <code>&lt;svg&gt;</code>).</p>
+<h3>Files</h3>
+<ul>
+<li><code>index.html</code> — Semantic HTML5 document</li>
+<li><code>style.css</code> — Layout and visual styling</li>
+<li><code>script.js</code> — Native dialog, range output, form inspection, and Canvas rendering</li>
+</ul>
+<h3>Concepts Covered</h3>
+<ul>
+<li><strong>Document Structure</strong>: <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;figure&gt;</code>, <code>&lt;figcaption&gt;</code>.</li>
+<li><strong>Form Controls</strong>: <code>email</code>, <code>date</code>, <code>color</code>, <code>range</code>, <code>&lt;datalist&gt;</code>, <code>&lt;output&gt;</code>, and constraint validation.</li>
+<li><strong>Interactive &amp; Media</strong>: <code>&lt;dialog&gt;.showModal()</code>, <code>&lt;details&gt;/&lt;summary&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code>, inline <code>&lt;svg&gt;</code>, and 2D <code>&lt;canvas&gt;</code>.</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>python -m http.server 8000
+# Open http://localhost:8000/LAB/Exp01-HTML5-Elements/index.html</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>All semantic blocks render cleanly in light/dark themes.</li>
+<li>Submitting the form displays validated JSON output; clicking &quot;Open Native <code>&lt;dialog&gt;</code>&quot; opens a modal dialog; Canvas redraws dynamically using the selected color input.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-2">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 02</div>
+                  <h2>Exp 02: CSS Types and Selectors</h2>
+                  <p class="entry-summary">External, @import, internal, and inline stylesheets with an interactive CSS specificity calculator and selector playground.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp02-CSS-Types-Selectors</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 02: CSS Types and Selectors</h2>
+<h3>Objective</h3>
+<p>Demonstrate the four ways of applying CSS (External, <code>@import</code>, Internal, Inline) and CSS selector specificity &amp; cascade resolution.</p>
+<h3>Files</h3>
+<ul>
+<li><code>index.html</code> — Internal &amp; Inline CSS examples + Specificity Calculator</li>
+<li><code>external.css</code> — External stylesheet importing <code>imported.css</code></li>
+<li><code>imported.css</code> — Modular imported stylesheet</li>
+</ul>
+<h3>Concepts Covered</h3>
+<ul>
+<li><strong>CSS Inclusion Methods</strong>: Inline <code>style</code>, Internal <code>&lt;style&gt;</code>, External <code>&lt;link&gt;</code>, <code>@import</code></li>
+<li><strong>Selectors</strong>: Universal, Element, Class, ID, Attribute (<code>[data-role]</code>), Child Combinator (<code>&gt;</code>), Pseudo-classes (<code>:hover</code>, <code>:nth-child</code>), Pseudo-elements (<code>::before</code>)</li>
+<li><strong>Specificity Weight</strong>: Inline &gt; ID &gt; Class/Attr/Pseudo-class &gt; Element/Pseudo-element</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>python -m http.server 8000
+# Open http://localhost:8000/LAB/Exp02-CSS-Types-Selectors/index.html</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Four distinct color-coded CSS boxes render simultaneously.</li>
+<li>Typing any CSS selector into the Specificity Calculator updates its <code>(ID, Class, Element)</code> tuple in real time.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-3">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 03</div>
+                  <h2>Exp 03: Responsive Web Design</h2>
+                  <p class="entry-summary">Pure HTML5 and CSS3 responsive design using Flexbox, CSS Grid, fluid clamp() typography, media queries, and mobile navigation.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp03-Responsive-Web-Design</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 03: Responsive Web Design</h2>
+<h3>Objective</h3>
+<p>Build a responsive layout using pure HTML5 and CSS3 (no CSS frameworks) with Flexbox navigation, CSS Grid, fluid <code>clamp()</code> typography, and media queries.</p>
+<h3>Files</h3>
+<ul>
+<li><code>index.html</code> — Responsive showcase page</li>
+<li><code>style.css</code> — Flexbox navbar, 4/2/1 responsive CSS Grid, and <code>@media</code> breakpoints</li>
+<li><code>script.js</code> — Live viewport width &amp; breakpoint indicator + mobile menu toggle</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>python -m http.server 8000
+# Open http://localhost:8000/LAB/Exp03-Responsive-Web-Design/index.html</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Top badge displays current pixel width and active breakpoint (<code>Mobile</code>, <code>Tablet</code>, or <code>Desktop</code>).</li>
+<li>Cards automatically reflow across 4, 2, or 1 columns as the window resizes.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-4">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 04</div>
+                  <h2>Exp 04: Bootstrap vs Tailwind CSS</h2>
+                  <p class="entry-summary">Side-by-side comparison building the same responsive academic dashboard components using Bootstrap 5 and Tailwind CSS.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp04-Bootstrap-vs-Tailwind</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 04: Bootstrap 5 vs Tailwind CSS</h2>
+<h3>Objective</h3>
+<p>Build the identical responsive Student Course Dashboard UI using <strong>Bootstrap 5</strong> and <strong>Tailwind CSS</strong> to contrast component-based styling vs utility-first styling.</p>
+<h3>Files</h3>
+<ul>
+<li><code>index.html</code> — Interactive comparison hub &amp; switcher</li>
+<li><code>bootstrap-demo.html</code> — Bootstrap 5 grid &amp; component implementation</li>
+<li><code>tailwind-demo.html</code> — Tailwind CSS utility-first implementation</li>
+<li><code>style.css</code> — Frame layout styling</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>python -m http.server 8000
+# Open http://localhost:8000/LAB/Exp04-Bootstrap-vs-Tailwind/index.html</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Toggle between Bootstrap 5 and Tailwind CSS live previews inside <code>index.html</code> or open each page independently.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-5">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 05</div>
+                  <h2>Exp 05: JavaScript Arrays, Objects and Functions</h2>
+                  <p class="entry-summary">Interactive workbench demonstrating higher-order array pipelines (map/filter/reduce), object destructuring, closures, and callbacks.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp05-JS-Arrays-Objects-Functions</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 05: JavaScript Arrays, Objects and Functions</h2>
+<h3>Objective</h3>
+<p>Demonstrate JavaScript arrays (<code>map</code>, <code>filter</code>, <code>reduce</code>, <code>sort</code>), object destructuring and spread syntax, higher-order functions, and lexical closures.</p>
+<h3>Files</h3>
+<ul>
+<li><code>index.html</code> — Library Manager &amp; Closure interactive UI</li>
+<li><code>style.css</code> — Status pill styles</li>
+<li><code>app.js</code> — Immutable array pipelines and closure factory</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>python -m http.server 8000
+# Open http://localhost:8000/LAB/Exp05-JS-Arrays-Objects-Functions/index.html</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Add books, toggle availability, filter available books, reduce category counts, and sort alphabetically.</li>
+<li>Closure button increments private <code>count</code> by <code>+2</code> without polluting global scope.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-6">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 07 &amp; 08</div>
+                  <h2>Exp 07 &amp; 08: ES6 Modules, DOM and Events</h2>
+                  <p class="entry-summary">Modular ES6 import/export architecture, async/await data flows, event delegation, bubbling/capturing visualizer, and DOM Task Manager.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp07_08-ES6-DOM-Events</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 07 &amp; 08: ES6 Modules, DOM and Events</h2>
+<h3>Objective</h3>
+<p>Implement modular ES6 JavaScript (<code>import</code>/<code>export</code>, classes, <code>async</code>/<code>await</code>), dynamic DOM manipulation, Event Delegation, and Event Capturing vs Bubbling.</p>
+<h3>Files</h3>
+<ul>
+<li><code>index.html</code> — Interactive DOM &amp; Event Lab UI</li>
+<li><code>main.js</code> — Entry ES6 module</li>
+<li><code>modules/domUtils.js</code> — DOM helper &amp; async Promise delay utility</li>
+<li><code>modules/taskStore.js</code> — ES6 <code>TaskStore</code> class with <code>localStorage</code> persistence</li>
+</ul>
+<h3>How to Run</h3>
+<blockquote>Because browsers enforce CORS on <code>&lt;script type=&quot;module&quot;&gt;</code>, serve over HTTP:</blockquote>
+<pre><code>python -m http.server 8000
+# Open http://localhost:8000/LAB/Exp07_08-ES6-DOM-Events/index.html</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Add, toggle, and delete tasks via a single delegated <code>click</code> listener on <code>#task-list</code>.</li>
+<li>Clicking the inner button logs the exact Capture -&gt; Target -&gt; Bubble event propagation trace.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-7">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 09–11</div>
+                  <h2>Exp 09–11: AJAX, XML, JSON, jQuery and Node API</h2>
+                  <p class="entry-summary">Asynchronous XML &amp; JSON parsing via Fetch/XHR, jQuery DOM/AJAX operations, and a companion Express.js REST endpoint.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp09_11-AJAX-XML-JSON-jQuery-NodeAPI</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 09–11: AJAX, XML, JSON, jQuery and Node API</h2>
+<h3>Objective</h3>
+<p>Integrate asynchronous client-server communication using <code>XMLHttpRequest</code> (XML), <code>fetch</code> (JSON), jQuery DOM/AJAX helpers, and a custom Node.js Express REST API.</p>
+<h3>Files</h3>
+<ul>
+<li><code>index.html</code> &amp; <code>app.js</code> — Interactive AJAX/XML/JSON/jQuery frontend</li>
+<li><code>data/students.xml</code> — Sample XML dataset</li>
+<li><code>data/courses.json</code> — Sample JSON dataset</li>
+<li><code>server.js</code> &amp; <code>package.json</code> — Express REST API on port <code>3009</code></li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>cd LAB/Exp09_11-AJAX-XML-JSON-jQuery-NodeAPI
+npm install
+npm start
+# Open http://localhost:3009/index.html</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>XML students load into an HTML table via <code>DOMParser</code>.</li>
+<li>JSON courses load via both <code>fetch()</code> and <code>jQuery.getJSON()</code>.</li>
+<li><code>POST /api/feedback</code> echoes JSON payload with <code>201 Created</code>.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-8">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 12</div>
+                  <h2>Exp 12: Node.js, Express and EJS</h2>
+                  <p class="entry-summary">Server-side rendering with Express.js and EJS templates, route/query parameters, POST form processing, and a 6-op calculator.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp12-NodeJS-Express-EJS</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 12: Node.js, Express and EJS</h2>
+<h3>Objective</h3>
+<p>Build a server-side rendered Express.js web application using EJS templates, partials, query strings, route parameters, and URL-encoded POST forms.</p>
+<h3>Files</h3>
+<ul>
+<li><code>server.js</code> — Express application with EJS view engine</li>
+<li><code>views/partials/header.ejs</code> — Shared navigation partial</li>
+<li><code>views/index.ejs</code>, <code>views/students.ejs</code>, <code>views/calculator.ejs</code> — EJS templates</li>
+<li><code>index.html</code> — Interactive web portal showcase &amp; route simulator</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>cd LAB/Exp12-NodeJS-Express-EJS
+npm install
+npm start
+# Open http://localhost:3012</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li><code>/</code> renders greeting dynamically from <code>?name=</code> query parameter.</li>
+<li><code>/students</code> filters student list and <code>/students/1</code> returns JSON.</li>
+<li><code>/calculator</code> computes all 6 arithmetic operations via POST form submission.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-9">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 13A</div>
+                  <h2>Exp 13A: MongoDB Authentication</h2>
+                  <p class="entry-summary">User registration, bcrypt password hashing, JWT token signing/verification, and protected routes with Mongoose &amp; MongoDB.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp13A-MongoDB-Auth</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 13A: MongoDB Authentication</h2>
+<h3>Objective</h3>
+<p>Implement secure user registration, password hashing (<code>bcryptjs</code>), JWT login tokens, and protected Express routes backed by MongoDB &amp; Mongoose.</p>
+<h3>Files</h3>
+<ul>
+<li><code>server.js</code> — Express entry point &amp; MongoDB connection</li>
+<li><code>models/User.js</code> — Mongoose User schema with <code>verifyPassword()</code> method</li>
+<li><code>middleware/auth.js</code> — JWT Bearer verification middleware</li>
+<li><code>routes/auth.js</code> — <code>/register</code>, <code>/login</code>, <code>/profile</code> routes</li>
+<li><code>.env.example</code> — Environment template</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>docker run -d --name upes-mongo -p 27017:27017 mongo:7
+cd LAB/Exp13A-MongoDB-Auth
+cp .env.example .env
+npm install
+npm start</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li><code>POST /api/auth/register</code> hashes the password with salt rounds=10 and returns <code>201 Created</code>.</li>
+<li><code>POST /api/auth/login</code> verifies credentials and issues a signed JWT.</li>
+<li><code>GET /api/auth/profile</code> with <code>Authorization: Bearer &lt;token&gt;</code> returns the user profile without <code>passwordHash</code>.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-10">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 14</div>
+                  <h2>Exp 14: PostgreSQL Relational Database</h2>
+                  <p class="entry-summary">Normalized relational tables, foreign keys, CHECK constraints, JOIN aggregations, transactions, and Node pg driver integration.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp14-PostgreSQL-Database</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 14: PostgreSQL Relational Database</h2>
+<h3>Objective</h3>
+<p>Design normalized PostgreSQL tables with primary keys, foreign keys (<code>ON DELETE CASCADE</code>), <code>CHECK</code> and <code>UNIQUE</code> constraints, and execute transactional <code>JOIN</code> and aggregation queries via <code>psql</code> and Node.js <code>pg</code>.</p>
+<h3>Files</h3>
+<ul>
+<li><code>schema.sql</code> — DDL for <code>students</code>, <code>courses</code>, and <code>enrollments</code></li>
+<li><code>seed.sql</code> — Sample academic records</li>
+<li><code>queries.sql</code> — <code>INNER JOIN</code> and <code>GROUP BY</code> queries</li>
+<li><code>db_demo.js</code> — Node.js <code>pg</code> transactional query runner</li>
+<li><code>docker-compose.yml</code> — Postgres 17 container with automatic schema/seed initialization</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>cd LAB/Exp14-PostgreSQL-Database
+docker compose up -d
+cp .env.example .env
+npm install
+npm start</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Docker initializes <code>upes_backend_db</code> with 3 students, 2 courses, and 3 enrollments.</li>
+<li><code>node db_demo.js</code> prints formatted tables for student enrollments and course CGPA averages.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-11">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 15</div>
+                  <h2>Exp 15: Django To-Do Application</h2>
+                  <p class="entry-summary">Full Django MTV web application with SQLite ORM models, ModelForms, CRUD views, admin registration, and automated Django tests.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp15-Django-Todo</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 15: Django To-Do Application</h2>
+<h3>Objective</h3>
+<p>Build a database-backed To-Do application using Django&#x27;s Model-Template-View (MTV) architecture, <code>ModelForm</code>, URL routing, Admin panel, and unit tests.</p>
+<h3>Files</h3>
+<ul>
+<li><code>manage.py</code>, <code>todo_project/settings.py</code>, <code>todo_project/urls.py</code></li>
+<li><code>todo/models.py</code>, <code>todo/forms.py</code>, <code>todo/views.py</code>, <code>todo/urls.py</code>, <code>todo/admin.py</code>, <code>todo/tests.py</code></li>
+<li><code>todo/templates/todo/base.html</code>, <code>todo/templates/todo/task_list.html</code></li>
+<li><code>index.html</code> — Portal showcase &amp; browser preview</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>cd LAB/Exp15-Django-Todo
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python manage.py makemigrations todo
+python manage.py migrate
+python manage.py test
+python manage.py runserver 8001</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li><code>python manage.py test</code> passes <code>test_create_and_toggle_todo</code>.</li>
+<li>Server serves interactive CSRF-protected To-Do app at <code>http://127.0.0.1:8001/</code>.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-12">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; Exp 15+</div>
+                  <h2>Exp 15+: Real-time Chat using Socket.IO</h2>
+                  <p class="entry-summary">Bi-directional WebSocket chat server with Express &amp; Socket.IO supporting rooms, typing indicators, and an offline browser simulator.</p>
+                  <div class="entry-meta">Folder: <code>LAB/Exp15Plus-SocketIO-Chat</code></div>
+                  <div class="entry-content">
+                    <h2>Experiment 15+: Real-time Chat using Socket.IO</h2>
+<h3>Objective</h3>
+<p>Implement bi-directional WebSocket messaging with rooms, join/leave system events, and typing indicators using Node.js, Express, and Socket.IO.</p>
+<h3>Files</h3>
+<ul>
+<li><code>server.js</code> — HTTP + Socket.IO server (<code>join_room</code>, <code>chat_message</code>, <code>typing</code>, <code>disconnect</code>)</li>
+<li><code>package.json</code> — Express &amp; <code>socket.io</code> dependencies</li>
+<li><code>index.html</code> — Real-time chat UI (automatically upgrades to live Socket.IO when run via <code>npm start</code>, or uses <code>BroadcastChannel</code> across local tabs)</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>cd LAB/Exp15Plus-SocketIO-Chat
+npm install
+npm start
+# Open http://localhost:3015 in multiple tabs</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Joining <code>#general</code> or <code>#backend-lab</code> broadcasts a system join notice to all room members.</li>
+<li>Messages sent in one tab appear instantaneously in all other connected tabs in the same room.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-13">
+                  <div class="entry-kicker">Laboratory Experiments (13) &middot; CMS</div>
+                  <h2>CMS: Content Management System</h2>
+                  <p class="entry-summary">Full-stack article &amp; category publishing CMS with Express + EJS backend and an interactive browser-persisted editorial studio.</p>
+                  <div class="entry-meta">Folder: <code>LAB/CMS-Content-Management-System</code></div>
+                  <div class="entry-content">
+                    <h2>CMS: Content Management System</h2>
+<h3>Objective</h3>
+<p>Build a complete Content Management System supporting article creation, publishing/draft toggling, filtering, and deletion with Express + EJS + JSON storage and an interactive browser editorial studio.</p>
+<h3>Files</h3>
+<ul>
+<li><code>server.js</code> — Express + EJS CMS server (<code>/</code>, <code>GET/POST/PUT/DELETE /api/posts</code>)</li>
+<li><code>data/posts.json</code> — Persisted article store</li>
+<li><code>views/index.ejs</code> — Server-rendered article feed</li>
+<li><code>index.html</code> — Interactive CMS editorial studio (<code>localStorage</code> backed)</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>cd LAB/CMS-Content-Management-System
+npm install
+npm start
+# Open http://localhost:3016</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Create, publish/unpublish, filter, and delete articles via both the browser UI and REST endpoints.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-14">
+                  <div class="entry-kicker">Theory Implementations (7 Units) &middot; Unit 01</div>
+                  <h2>Unit 01: HTTP, Cookies, Sessions and REST API</h2>
+                  <p class="entry-summary">Stateless HTTP lifecycle, Set-Cookie security attributes, server-side session stores, and RESTful resource design.</p>
+                  <div class="entry-meta">Folder: <code>Theory/Unit01-HTTP-Cookies-Sessions-REST</code></div>
+                  <div class="entry-content">
+                    <h2>Theory Unit 01: HTTP, Cookies, Sessions and REST API</h2>
+<h3>Overview</h3>
+<p>Demonstrates stateless HTTP semantics, <code>Set-Cookie</code> security attributes (<code>HttpOnly</code>, <code>SameSite</code>), server-side sessions (<code>express-session</code>), and RESTful CRUD endpoints.</p>
+<h3>How to Run</h3>
+<pre><code>cd Theory/Unit01-HTTP-Cookies-Sessions-REST
+npm install
+npm start
+# Test cookies with curl:
+curl -i -c cookies.txt http://localhost:4001/api/cookie-demo
+curl -b cookies.txt http://localhost:4001/api/cookie-demo</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>First request sets <code>visits=1</code> via <code>Set-Cookie</code> header; subsequent requests increment <code>cookieVisits</code>.</li>
+<li><code>POST /api/session/login</code> creates an opaque <code>connect.sid</code> session cookie.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-15">
+                  <div class="entry-kicker">Theory Implementations (7 Units) &middot; Unit 02</div>
+                  <h2>Unit 02: SQL Schema, 3NF Normalization and Indexing</h2>
+                  <p class="entry-summary">Step-by-step decomposition from 1NF to 3NF, B-Tree index design, EXPLAIN QUERY PLAN analysis, and Python SQLite benchmark.</p>
+                  <div class="entry-meta">Folder: <code>Theory/Unit02-SQL-3NF-Indexing</code></div>
+                  <div class="entry-content">
+                    <h2>Theory Unit 02: SQL Schema, 3NF Normalization and Indexing</h2>
+<h3>Overview</h3>
+<p>Demonstrates progression from unnormalized schema (<code>schema_unnormalized.sql</code>) to Third Normal Form (<code>schema_3nf.sql</code>), plus a Python SQLite benchmark (<code>demo_sqlite.py</code>) comparing full table scans against B-Tree index seeks on 50,000 rows.</p>
+<h3>How to Run</h3>
+<pre><code>cd Theory/Unit02-SQL-3NF-Indexing
+python demo_sqlite.py</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Prints execution time in milliseconds for unindexed <code>SCAN</code> vs indexed <code>SEARCH USING INDEX idx_sap</code>, along with <code>EXPLAIN QUERY PLAN</code>.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-16">
+                  <div class="entry-kicker">Theory Implementations (7 Units) &middot; Unit 03</div>
+                  <h2>Unit 03: REST API Versioning and Role-Based Access Control</h2>
+                  <p class="entry-summary">URI/Header API versioning (v1 vs v2) paired with RBAC middleware enforcing admin, faculty, and student permission matrices.</p>
+                  <div class="entry-meta">Folder: <code>Theory/Unit03-API-Versioning-RBAC</code></div>
+                  <div class="entry-content">
+                    <h2>Theory Unit 03: REST API Versioning and Role-Based Access Control (RBAC)</h2>
+<h3>Overview</h3>
+<p>Demonstrates URI versioning (<code>/api/v1</code> with <code>Deprecation: true</code> header vs <code>/api/v2</code> structured responses) alongside RBAC authorization middleware.</p>
+<h3>How to Run</h3>
+<pre><code>cd Theory/Unit03-API-Versioning-RBAC
+npm install
+npm start</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li><code>student</code> role receives <code>200 OK</code> on <code>GET /api/v2/grades</code> and <code>403 Forbidden</code> on <code>POST /api/v2/grades</code> or <code>DELETE /api/v2/users/:id</code>.</li>
+<li><code>admin</code> role succeeds on all endpoints.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-17">
+                  <div class="entry-kicker">Theory Implementations (7 Units) &middot; Unit 04</div>
+                  <h2>Unit 04: Third-Party API Integration and TTL Caching</h2>
+                  <p class="entry-summary">Resilient upstream API adapter with timeout guards, X-Cache HIT/MISS telemetry, and in-memory Time-To-Live eviction.</p>
+                  <div class="entry-meta">Folder: <code>Theory/Unit04-ThirdParty-API-TTL-Caching</code></div>
+                  <div class="entry-content">
+                    <h2>Theory Unit 04: Third-Party API Integration and TTL Caching</h2>
+<h3>Overview</h3>
+<p>Implements in-memory Time-To-Live (TTL) caching in both Python (<code>cache_demo.py</code>) and Node.js Express (<code>server.js</code>) with <code>X-Cache</code> and <code>X-Cache-TTL-Remaining</code> headers.</p>
+<h3>How to Run</h3>
+<pre><code>cd Theory/Unit04-ThirdParty-API-TTL-Caching
+python cache_demo.py</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>First call incurs simulated upstream latency (~250ms) and caches the payload.</li>
+<li>Subsequent calls within TTL return immediately from cache (<code>&lt; 1ms</code>) until TTL expires.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-18">
+                  <div class="entry-kicker">Theory Implementations (7 Units) &middot; Unit 05</div>
+                  <h2>Unit 05: Docker, CI/CD Pipeline and Health Monitoring</h2>
+                  <p class="entry-summary">Containerized FastAPI liveness/readiness probes (/health, /ready, /metrics), multi-stage Dockerfile, and GitHub Actions automation.</p>
+                  <div class="entry-meta">Folder: <code>Theory/Unit05-Docker-CICD-Health</code></div>
+                  <div class="entry-content">
+                    <h2>Theory Unit 05: Docker, CI/CD Pipeline and Health Monitoring</h2>
+<h3>Overview</h3>
+<p>Provides a FastAPI service (<code>health_app.py</code>) exposing liveness (<code>/health</code>), readiness (<code>/ready</code>), and telemetry (<code>/metrics</code>), packaged in a slim Docker container with a native <code>HEALTHCHECK</code>.</p>
+<h3>How to Run</h3>
+<pre><code>cd Theory/Unit05-Docker-CICD-Health
+docker compose up --build -d
+curl http://localhost:8005/health</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li><code>GET /health</code> returns <code>{&quot;status&quot;:&quot;healthy&quot;,&quot;uptime_seconds&quot;:...}</code>.</li>
+<li><code>docker ps</code> reports container status <code>(healthy)</code>.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-19">
+                  <div class="entry-kicker">Theory Implementations (7 Units) &middot; Unit 06</div>
+                  <h2>Unit 06: Microservices Service Discovery and Async Events</h2>
+                  <p class="entry-summary">In-process service registry with heartbeats alongside an asynchronous pub/sub event bus decoupling Order and Notification services.</p>
+                  <div class="entry-meta">Folder: <code>Theory/Unit06-Microservices-Discovery-Events</code></div>
+                  <div class="entry-content">
+                    <h2>Theory Unit 06: Microservices Service Discovery and Async Events</h2>
+<h3>Overview</h3>
+<p>Implements an in-process health-aware <code>ServiceRegistry</code> and <code>AsyncEventBus</code> in Python <code>asyncio</code> (<code>services_demo.py</code>), decoupling Order production from Notification and Analytics consumers.</p>
+<h3>How to Run</h3>
+<pre><code>cd Theory/Unit06-Microservices-Discovery-Events
+python services_demo.py</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>Filters out unhealthy service instances during <code>discover(&quot;orders&quot;)</code>.</li>
+<li>Concurrently dispatches <code>order.created</code> events to both <code>notification_handler</code> and <code>analytics_handler</code>.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-20">
+                  <div class="entry-kicker">Theory Implementations (7 Units) &middot; Unit 07</div>
+                  <h2>Unit 07: Serverless Functions as a Service and Performance Profiling</h2>
+                  <p class="entry-summary">Event-driven FaaS handler architecture, cold-start vs warm execution analysis, and cProfile/perf_counter optimization benchmarks.</p>
+                  <div class="entry-meta">Folder: <code>Theory/Unit07-Serverless-FaaS-Profiling</code></div>
+                  <div class="entry-content">
+                    <h2>Theory Unit 07: Serverless FaaS and Performance Profiling</h2>
+<h3>Overview</h3>
+<p>Demonstrates an AWS Lambda-style FaaS handler (<code>handler.py</code>) contrasting cold-start vs warm execution, paired with <code>profiler.py</code> using Python <code>cProfile</code> and <code>time.perf_counter</code> to optimize an <code>O(N*M)</code> scan into an <code>O(M)</code> hash-set lookup.</p>
+<h3>How to Run</h3>
+<pre><code>cd Theory/Unit07-Serverless-FaaS-Profiling
+python handler.py
+python profiler.py</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li><code>handler.py</code>: Call 1 reports <code>cold_start</code>; Call 2 reports <code>warm_container</code>.</li>
+<li><code>profiler.py</code>: Reports substantial speedup from switching linear scans to <code>set</code> membership and prints <code>cProfile</code> top functions.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-21">
+                  <div class="entry-kicker">Assignments (2) &middot; Assignment 1</div>
+                  <h2>Assignment 1: Persistent Notes Application</h2>
+                  <p class="entry-summary">Full-featured Notes app backed by FastAPI + SQLite database storage, localStorage browser mode, and automated Pytest verification.</p>
+                  <div class="entry-meta">Folder: <code>ASSIGNMENTS/Assignment1-Persistent-Notes</code></div>
+                  <div class="entry-content">
+                    <h2>Assignment 1: Persistent Notes Application</h2>
+<h3>Objective</h3>
+<p>Build a persistent Notes application backed by a SQLite database via FastAPI (<code>backend_app.py</code>), paired with an interactive frontend (<code>index.html</code>) and automated Pytest integration tests (<code>test_notes.py</code>).</p>
+<h3>Files</h3>
+<ul>
+<li><code>backend_app.py</code> — FastAPI + SQLite CRUD API (<code>/api/health</code>, <code>/api/notes</code>)</li>
+<li><code>test_notes.py</code> — Automated Pytest suite covering health, CRUD persistence, search, validation (<code>422</code>), and <code>404</code></li>
+<li><code>index.html</code>, <code>style.css</code>, <code>app.js</code> — Responsive Notes UI (auto-connects to SQLite API on <code>:8010</code>, falls back to <code>localStorage</code>)</li>
+<li><code>requirements.txt</code></li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>cd ASSIGNMENTS/Assignment1-Persistent-Notes
+pip install -r requirements.txt
+pytest test_notes.py -v
+uvicorn backend_app:app --reload --port 8010</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li><code>pytest test_notes.py -v</code> passes all 3 test functions (<code>3 passed</code>).</li>
+<li>Notes persist in <code>notes.db</code> across server restarts.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-22">
+                  <div class="entry-kicker">Assignments (2) &middot; Assignment 2</div>
+                  <h2>Assignment 2: PostgreSQL JSONB vs MongoDB Comparison</h2>
+                  <p class="entry-summary">Practical query, GIN vs B-Tree indexing, ACID vs schema flexibility implementation and benchmark report across PostgreSQL and MongoDB.</p>
+                  <div class="entry-meta">Folder: <code>ASSIGNMENTS/Assignment2-Postgres-MongoDB-JSONB</code></div>
+                  <div class="entry-content">
+                    <h2>Assignment 2: PostgreSQL JSONB vs MongoDB Comparison</h2>
+<h3>Objective</h3>
+<p>Implement equivalent semi-structured document storage, indexing (PostgreSQL GIN vs MongoDB Multikey B-Tree), and analytical queries across PostgreSQL and MongoDB, accompanied by a detailed comparison report (<code>REPORT.md</code>).</p>
+<h3>Files</h3>
+<ul>
+<li><code>postgres_jsonb.sql</code> — PostgreSQL JSONB table, GIN index, containment &amp; path queries</li>
+<li><code>mongo_queries.js</code> — MongoDB document inserts, multikey index, and <code>explain(&quot;executionStats&quot;)</code></li>
+<li><code>docker-compose.yml</code> — Runs PostgreSQL 17 and MongoDB 7 side by side</li>
+<li><code>benchmark_comparison.py</code> — Python benchmark script</li>
+<li><code>REPORT.md</code> — Detailed technical analysis</li>
+<li><code>index.html</code> — Interactive comparison dashboard</li>
+</ul>
+<h3>How to Run</h3>
+<pre><code>cd ASSIGNMENTS/Assignment2-Postgres-MongoDB-JSONB
+docker compose up -d
+docker exec -i a2_postgres_jsonb psql -U analyst -d jsonb_lab &lt; postgres_jsonb.sql
+docker exec -i a2_mongodb mongosh &lt; mongo_queries.js
+python benchmark_comparison.py</code></pre>
+<h3>Expected Output</h3>
+<ul>
+<li>PostgreSQL executes <code>Bitmap Index Scan on idx_profiles_gin</code> for <code>@&gt;</code> containment queries.</li>
+<li>MongoDB executes <code>IXSCAN</code> on <code>{ skills: 1 }</code> multikey index.</li>
+</ul>
+                  </div>
+                </section>
+                
+                <section class="report-entry" id="sec-23">
+                  <div class="entry-kicker">Capstone PBL Project (1) &middot; PBL Project</div>
+                  <h2>PBL Project: Student Management REST API</h2>
+                  <p class="entry-summary">Production-grade FastAPI microservice with SQLite persistence, Pydantic v2 validation, structured request logging, /health endpoint, Docker &amp; Compose, Pytest suite, and GitHub Actions CI.</p>
+                  <div class="entry-meta">Folder: <code>PBL</code></div>
+                  <div class="entry-content">
+                    <h2>PBL Project: Student Management REST API</h2>
+<p>A production-structured <strong>FastAPI</strong> microservice for managing student records with SQLite persistence, Pydantic v2 validation, request timing/ID logging, health checks, Docker &amp; Docker Compose, Pytest automation, and GitHub Actions CI.</p>
+<h3>Architecture &amp; Files</h3>
+<ul>
+<li><code>main.py</code> — FastAPI application, request logging middleware, and REST endpoints</li>
+<li><code>models.py</code> — Pydantic v2 request/response schemas</li>
+<li><code>database.py</code> — SQLite connection helper and schema initialization</li>
+<li><code>automationTesting.py</code> — Automated Pytest suite (<code>TestClient</code>)</li>
+<li><code>Dockerfile</code> &amp; <code>docker-compose.yml</code> — Containerized deployment with persistent volume</li>
+<li><code>requirements.txt</code> &amp; <code>.env.example</code></li>
+</ul>
+<h3>API Endpoints</h3>
+<table><thead><tr><th>Method</th><th>Endpoint</th><th>Description</th></tr></thead><tbody>
+<tr><td><code>GET</code></td><td><code>/health</code></td><td>Health check &amp; database status</td></tr>
+<tr><td><code>POST</code></td><td><code>/api/v1/students</code></td><td>Create a new student (<code>201 Created</code>, <code>409 Conflict</code> on duplicate)</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/students</code></td><td>List students with <code>?q=</code> search &amp; <code>?semester=</code> filter</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/students/{id}</code></td><td>Retrieve a student by ID</td></tr>
+<tr><td><code>PUT</code></td><td><code>/api/v1/students/{id}</code></td><td>Update student attributes</td></tr>
+<tr><td><code>DELETE</code></td><td><code>/api/v1/students/{id}</code></td><td>Delete a student record</td></tr>
+<tr><td><code>GET</code></td><td><code>/api/v1/stats</code></td><td>Total count &amp; average CGPA</td></tr>
+</tbody></table>
+<p>Interactive Swagger documentation is available at <code>/docs</code> and ReDoc at <code>/redoc</code>.</p>
+<h3>How to Run Locally</h3>
+<pre><code>cd PBL
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000</code></pre>
+<h3>How to Run Automated Tests</h3>
+<pre><code>pytest PBL/automationTesting.py -v</code></pre>
+<h3>How to Run with Docker</h3>
+<pre><code>cd PBL
+docker compose up --build -d
+curl http://localhost:8000/health</code></pre>
+                  </div>
+                </section>
+                
+  </main>
+
+  <script src="../config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.PROJECT_CONFIG;
+      if (!cfg) return;
+      document.querySelectorAll("[data-cfg]").forEach(function (el) {
+        var val = el.dataset.cfg.split(".").reduce(function (a, k) { return a && a[k] !== undefined ? a[k] : ""; }, cfg);
+        if (val) el.textContent = val;
+      });
+    })();
+  </script>
+</body>
+</html>
